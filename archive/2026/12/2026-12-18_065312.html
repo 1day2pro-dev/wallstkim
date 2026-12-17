@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>미국 증시 마감 동향 2026.12.18</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#eef1f6;--white:#ffffff;--card:#ffffff;--text:#111827;--text2:#374151;--text3:#6b7280;--up:#059669;--up-bg:#d1fae5;--up-border:#6ee7b7;--down:#dc2626;--down-bg:#fee2e2;--down-border:#fca5a5;--blue:#2563eb;--blue-bg:#dbeafe;--purple:#7c3aed;--purple-bg:#ede9fe;--gold:#d97706;--gold-bg:#fef3c7;--cyan:#0891b2;--cyan-bg:#cffafe;--border:#d1d5db;--shadow:0 2px 8px rgba(0,0,0,0.08);}
+html,body{height:100%;overflow:hidden;font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);}
+.update-badge{position:fixed;top:16px;right:20px;z-index:200;font-size:12px;color:#fbbf24;background:#1e3a8a;padding:5px 14px;border-radius:8px;font-weight:600;pointer-events:none;border:1px solid rgba(251,191,36,0.5);}
+.carousel{width:100%;height:100vh;}
+.slides-wrapper{display:flex;height:calc(100vh - 90px);transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);}
+.slide{min-width:100vw;height:100%;padding:28px 48px;overflow-y:auto;display:flex;flex-direction:column;}
+.slide-fill{flex:1;display:flex;flex-direction:column;}
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;height:90px;background:var(--white);border-top:2px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:100;}
+.progress-bar{position:fixed;bottom:90px;left:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--purple));transition:width 0.5s;z-index:101;}
+.slide-counter{font-size:15px;color:var(--text3);font-weight:600;min-width:70px;}
+.slide-counter span{color:var(--text);font-weight:800;font-size:20px;}
+.slide-dots{display:flex;gap:2px 2px;flex:1;justify-content:center;flex-wrap:wrap;max-width:1700px;overflow:hidden;align-content:center;}
+.dot-item{display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:6px 2px;border-radius:6px;transition:all 0.2s;min-width:52px;max-width:52px;}
+.dot-item:hover{background:var(--blue-bg);}
+.dot-bar{width:36px;height:5px;border-radius:3px;background:#d1d5db;transition:all 0.3s;margin-bottom:5px;}
+.dot-label{font-size:10px;color:var(--text3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50px;}
+/* 섹터 방향 색상 (한국 관례: 상승=빨강, 하락=파랑) */
+.dot-item.sector-up .dot-bar{background:#dc2626;}
+.dot-item.sector-up .dot-label{color:#dc2626;}
+.dot-item.sector-down .dot-bar{background:#2563eb;}
+.dot-item.sector-down .dot-label{color:#2563eb;}
+.dot-item.sector-mixed .dot-bar{background:linear-gradient(90deg,#dc2626 50%,#2563eb 50%);}
+.dot-item.sector-mixed .dot-label{color:#7c3aed;}
+/* 현재 페이지 = 녹색 (섹터 색상 위에 override) */
+.dot-item.active .dot-bar{background:#059669 !important;width:46px;}
+.dot-item.active .dot-label{color:#059669 !important;font-weight:800;}
+.nav-buttons{display:flex;gap:8px;align-items:center;min-width:180px;justify-content:flex-end;}
+.nav-btn{width:44px;height:44px;border-radius:10px;border:2px solid var(--border);background:var(--white);color:var(--text);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;}
+.auto-btn{padding:8px 16px;border-radius:8px;border:2px solid var(--border);background:var(--white);color:var(--text2);font-size:13px;cursor:pointer;font-family:inherit;font-weight:600;}
+.auto-btn.on{background:var(--blue-bg);border-color:var(--blue);color:var(--blue);}
+.stag{font-size:14px;text-transform:uppercase;letter-spacing:3px;font-weight:800;padding:6px 16px;border-radius:6px;display:inline-block;margin-bottom:8px;}
+.stag.blue{background:var(--blue-bg);color:var(--blue);}
+.stag.green{background:var(--up-bg);color:var(--up);}
+.stag.red{background:var(--down-bg);color:var(--down);}
+.stag.purple{background:var(--purple-bg);color:var(--purple);}
+.stag.gold{background:var(--gold-bg);color:var(--gold);}
+.stag.cyan{background:var(--cyan-bg);color:var(--cyan);}
+.stitle{font-size:38px;font-weight:900;margin-bottom:20px;line-height:1.2;}
+.highlight{color:#dc2626;font-weight:800;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:var(--shadow);}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.up{color:var(--up);} .dn{color:var(--down);}
+.fw8{font-weight:800;} .flex1{flex:1;}
+.title-slide{justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#e0e7ff 0%,#f3e8ff 40%,#d1fae5 100%);}
+.hero-title{font-size:80px;font-weight:900;letter-spacing:-3px;color:var(--text);margin-bottom:12px;}
+.hero-sub{font-size:32px;color:var(--text2);font-weight:400;margin-bottom:48px;}
+.hero-pills{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;}
+.hero-pill{background:var(--white);border:2px solid var(--border);border-radius:18px;padding:28px 36px;box-shadow:var(--shadow);min-width:240px;text-align:center;text-decoration:none;color:inherit;cursor:pointer;transition:all 0.2s;}
+.hero-pill:hover{border-color:var(--blue);box-shadow:0 4px 16px rgba(37,99,235,0.15);}
+a.card{text-decoration:none;color:inherit;cursor:pointer;transition:all 0.2s;}
+a.card:hover{border-color:var(--blue);box-shadow:0 4px 16px rgba(37,99,235,0.15);}
+.hp-label{font-size:16px;color:var(--text3);margin-bottom:8px;font-weight:600;}
+.hp-val{font-size:38px;font-weight:900;} .hp-chg{font-size:20px;font-weight:700;margin-top:4px;}
+.idx-card{text-align:center;border-left:5px solid var(--up);}
+.idx-name{font-size:18px;color:var(--text3);margin-bottom:10px;font-weight:600;}
+.idx-val{font-size:42px;font-weight:900;margin-bottom:6px;}
+.idx-chg{font-size:20px;font-weight:700;}
+.ind-card{display:flex;align-items:center;gap:16px;padding:20px 24px;}
+.ind-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.ind-label{font-size:15px;color:var(--text3);font-weight:500;}
+.ind-val{font-size:26px;font-weight:800;}
+.issue-card{display:flex;gap:20px;align-items:flex-start;padding:22px 26px;}
+.issue-num{width:48px;height:48px;border-radius:12px;background:var(--blue-bg);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;flex-shrink:0;}
+.issue-title{font-size:24px;font-weight:800;margin-bottom:10px;}
+.issue-desc{font-size:18px;color:var(--text2);line-height:1.75;}
+.issue-desc p{margin-bottom:6px;}
+.mover-row{display:flex;align-items:center;padding:14px 20px;border-radius:12px;margin-bottom:6px;gap:14px;}
+.mover-row.up-row{background:var(--up-bg);} .mover-row.dn-row{background:var(--down-bg);}
+.m-rank{font-size:16px;color:var(--text3);font-weight:800;width:28px;text-align:center;}
+.m-name{font-size:17px;font-weight:700;}
+.m-ticker-link{color:var(--blue);text-decoration:none;font-weight:700;}
+.m-ticker-link:hover{text-decoration:underline;}
+.m-desc{font-size:14px;color:var(--text2);margin-top:3px;line-height:1.5;}
+.m-pct{font-size:20px;font-weight:800;min-width:90px;text-align:right;}
+.sector-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:2px solid var(--border);margin-bottom:14px;}
+.sector-name{font-size:26px;font-weight:900;}
+.sector-badge{padding:8px 18px;border-radius:24px;font-size:20px;font-weight:800;}
+.sector-badge.up-b{background:var(--up-bg);color:var(--up);border:2px solid var(--up-border);}
+.sector-badge.dn-b{background:var(--down-bg);color:var(--down);border:2px solid var(--down-border);}
+.stock-row{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0;gap:14px;}
+.stock-row:last-child{border-bottom:none;}
+.stock-ticker{font-size:20px;font-weight:800;width:90px;}
+.ticker-link{color:var(--blue);text-decoration:none;padding:2px 8px;background:var(--blue-bg);border-radius:6px;display:inline-block;transition:all 0.15s;}
+.ticker-link:hover{background:var(--blue);color:var(--white);}
+.stock-pct{font-size:20px;font-weight:800;width:100px;}
+.stock-desc{flex:1;font-size:17px;color:var(--text2);line-height:1.55;}
+.sector-analysis{margin-top:14px;padding:18px 22px;border-radius:12px;background:#f8fafc;font-size:18px;color:var(--text);line-height:1.75;border-left:5px solid var(--blue);font-weight:500;}
+.sector-analysis p{margin-bottom:6px;}
+.flow-card{border-left:5px solid var(--blue);padding:28px;}
+.flow-title{font-size:26px;font-weight:800;margin-bottom:14px;}
+.flow-text{font-size:20px;color:var(--text);line-height:1.75;font-weight:500;}
+.flow-text p{margin-bottom:8px;}
+.summary-box{border-left:5px solid var(--blue);padding:22px 26px;border-radius:12px;background:var(--white);font-size:20px;color:var(--text);line-height:1.8;font-weight:500;}
+.summary-box p{margin-bottom:8px;}
+.comm-card{text-align:center;padding:16px 12px;}
+.comm-card:hover{border-color:var(--blue);box-shadow:0 4px 16px rgba(37,99,235,0.15);}
+.comm-icon{font-size:28px;margin-bottom:6px;}
+.comm-name{font-size:14px;color:var(--text3);margin-bottom:4px;font-weight:600;}
+.comm-price{font-size:24px;font-weight:900;margin-bottom:4px;}
+.comm-chg{font-size:18px;font-weight:700;}
+.crypto-row{display:flex;align-items:center;padding:16px 24px;background:var(--white);border:2px solid var(--border);border-radius:14px;margin-bottom:10px;gap:16px;transition:all 0.2s;}
+.crypto-row:hover{border-color:var(--cyan);box-shadow:0 4px 16px rgba(8,145,178,0.15);}
+.cr-sym{font-size:20px;font-weight:900;color:var(--purple);width:60px;}
+.cr-name{font-size:16px;color:var(--text3);width:80px;font-weight:500;}
+.cr-val{flex:1;font-size:26px;font-weight:800;}
+.cr-pct{font-size:20px;font-weight:800;min-width:80px;text-align:right;}
+.etf-row{display:flex;align-items:center;padding:20px 16px;background:var(--white);border:1px solid var(--border);border-radius:10px;margin-bottom:10px;gap:10px;}
+.etf-name{font-size:16px;font-weight:600;min-width:110px;}
+.etf-tick{font-size:14px;color:var(--text3);font-weight:600;width:55px;}
+.etf-desc{font-size:14px;color:var(--text3);flex:1;}
+.etf-pct{font-size:17px;font-weight:800;min-width:70px;text-align:right;}
+</style>
+</head>
+<body>
+
+<div class="update-badge">업데이트: 2026-12-18 06:53</div>
+
+<div class="carousel">
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="slides-wrapper" id="slidesWrapper">
+
+<!-- S1: Title -->
+<div class="slide title-slide" data-label="타이틀">
+  <div class="hero-title">미국 증시 마감 동향</div>
+  <div class="hero-sub">2026년 12월 18일 (금)</div>
+  <div class="hero-pills">
+    <a href="https://www.tradingview.com/chart/?symbol=DJI" target="_blank" class="hero-pill"><div class="hp-label">다우존스</div><div class="hp-val">48,973.79</div><div class="hp-chg up">▲ +1,057.37 (+2.21%)</div></a>
+    <a href="https://www.tradingview.com/chart/?symbol=IXIC" target="_blank" class="hero-pill"><div class="hp-label">나스닥</div><div class="hp-val">24,420.18</div><div class="hp-chg up">▲ +971.68 (+4.14%)</div></a>
+    <a href="https://www.tradingview.com/chart/?symbol=SPX" target="_blank" class="hero-pill"><div class="hp-label">S&P 500</div><div class="hp-val">7,196.60</div><div class="hp-chg up">▲ +222.52 (+3.19%)</div></a>
+    <a href="https://www.tradingview.com/chart/?symbol=SOX" target="_blank" class="hero-pill"><div class="hp-label">필라델피아 반도체</div><div class="hp-val">10,180.03</div><div class="hp-chg up">▲ +810.10 (+8.65%)</div></a>
+  </div>
+</div>
+
+<!-- S2: Index + Indicators -->
+<div class="slide" data-label="지수·지표">
+  <div class="slide-fill">
+    <div class="stag blue">INDEX & INDICATORS</div>
+    <div class="stitle">주요 지수 및 시장 지표</div>
+    <div class="g4" style="margin-bottom:20px;">
+      <a href="https://www.tradingview.com/chart/?symbol=DJI" target="_blank" class="card idx-card"><div class="idx-name">다우존스</div><div class="idx-val">48,973.79</div><div class="idx-chg up">▲ +1,057.37 (+2.21%)</div></a>
+      <a href="https://www.tradingview.com/chart/?symbol=IXIC" target="_blank" class="card idx-card"><div class="idx-name">나스닥</div><div class="idx-val">24,420.18</div><div class="idx-chg up">▲ +971.68 (+4.14%)</div></a>
+      <a href="https://www.tradingview.com/chart/?symbol=SPX" target="_blank" class="card idx-card"><div class="idx-name">S&P 500</div><div class="idx-val">7,196.60</div><div class="idx-chg up">▲ +222.52 (+3.19%)</div></a>
+      <a href="https://www.tradingview.com/chart/?symbol=SOX" target="_blank" class="card idx-card"><div class="idx-name">필라델피아 반도체</div><div class="idx-val">10,180.03</div><div class="idx-chg up">▲ +810.10 (+8.65%)</div></a>
+    </div>
+    <div class="g4" style="margin-bottom:20px;">
+      <a href="https://www.tradingview.com/chart/?symbol=TVC:US10Y" target="_blank" class="card ind-card"><div class="ind-icon" style="background:var(--blue-bg);">📈</div><div><div class="ind-label">10Y 국채금리</div><div class="ind-val">4.97% <span class="dn" style="font-size:16px;">▲ +8bp</span></div></div></a>
+      <a href="https://www.tradingview.com/chart/?symbol=TVC:DXY" target="_blank" class="card ind-card"><div class="ind-icon" style="background:var(--gold-bg);">💵</div><div><div class="ind-label">달러인덱스</div><div class="ind-val">106.05 <span class="up" style="font-size:16px;">▼ -0.53%</span></div></div></a>
+      <a href="https://www.tradingview.com/chart/?symbol=CBOE:VIX" target="_blank" class="card ind-card"><div class="ind-icon" style="background:var(--down-bg);">🔥</div><div><div class="ind-label">VIX (공포지수)</div><div class="ind-val">20.38 <span class="up" style="font-size:16px;">▼ -14.26%</span></div></div></a>
+      <a href="https://www.tradingview.com/chart/?symbol=TVC:USOIL" target="_blank" class="card ind-card"><div class="ind-icon" style="background:var(--cyan-bg);">🛢️</div><div><div class="ind-label">WTI 원유</div><div class="ind-val">$80.62 <span class="dn" style="font-size:16px;">▲ +3.44%</span></div></div></a>
+    </div>
+    <div class="summary-box flex1">
+        <p>■ <span class="highlight">채권 시장:</span> 10년물 국채금리는 4.97%로 전일 대비 8bp 상승했음.</p>
+        <p>■ 주식 시장의 강한 반등에도 불구하고 채권 가격이 하락(금리 상승)하는 흐름이 나타났음.</p>
+        <p>■ 이는 AI 인프라 투자 확대와 연방 재정 지출 우려에 따른 국채 수급 부담이 여전히 존재함을 시사함.</p>
+        <p>■ 금리가 5% 임박 수준에서 거래되면서 주식 밸류에이션 부담 요인으로 잔존했음.</p>
+        <p>■ <span class="highlight">환율 동향:</span> 달러인덱스는 106.05로 0.53% 하락했음.</p>
+        <p>■ 위험자산 선호 심리 회복과 함께 달러 약세가 나타났으며, 이는 신흥국 자산과 원자재 가격에 긍정적으로 작용했음.</p>
+        <p>■ 다만 절대 수준 자체는 여전히 강달러 구간(106선)에 위치해 있어 미국 수출 기업 실적 불안 요인은 완전히 해소되지 않은 상태임.</p>
+        <p>■ <span class="highlight">VIX(공포 지수):</span> VIX는 20.38로 전일 대비 14.26% 급락했음.</p>
+        <p>■ 연속 하락세로 누적된 과매도 인식과 AI 투자 낙관론 회복이 시장 불안 심리를 빠르게 완화시켰음.</p>
+        <p>■ VIX가 20선으로 내려오면서 단기 패닉 국면은 일단락된 것으로 해석됨.</p>
+        <p>■ <span class="highlight">Fed 정책 전망:</span> 래리 커들로우는 연준이 운영 방식을 바꿔야 한다고 주장했음.</p>
+        <p>■ 금리 인하 기대와 별개로, 10년물 금리가 5% 근방에서 상승하는 환경은 연준의 추가 완화 여력에 대한 시장의 엇갈린 시각을 반영했음.</p>
+    </div>
+  </div>
+</div>
+
+<!-- S3: Market Flow -->
+<div class="slide" data-label="시장흐름">
+  <div class="slide-fill">
+    <div class="stag blue">MARKET FLOW</div>
+    <div class="stitle">시장 흐름</div>
+    <div class="g3" style="flex:1;">
+      <div class="card flow-card" style="display:flex;flex-direction:column;">
+        <div class="flow-title">📊 전반적 분위기</div>
+        <div class="flow-text flex1">
+        <p>■ 수주간 가파른 하락세를 이어오던 미국 증시가 AI 관련 기술주 중심의 강력한 반등세로 마감했음.</p>
+        <p>■ 다우지수는 1,057포인트 급등하며 5거래일 연속 하락세를 마감했고, 나스닥은 약 4% 폭등하여 단일 거래일 기준 최근 수개월 내 최대 상승폭을 기록했음.</p>
+        <p>■ 연방 상원 청문회에서 Nvidia 중국 칩 수출 문제를 둘러싼 불확실성이 일부 해소되는 국면에서 AI 투자 회복 신뢰가 회복됐음.</p>
+        <p>■ 시장 참가자들은 AI 인프라 투자 테마가 중단되지 않는다는 인식 아래 적극적인 매수로 대응했음.</p>
+        <p>■ -  필라델피아반도체지수가 8.65% 폭등하며 시장 전체 상승을 이끌었음.</p>
+        </div>
+      </div>
+      <div class="card flow-card" style="display:flex;flex-direction:column;">
+        <div class="flow-title">💰 섹터별 흐름</div>
+        <div class="flow-text flex1">
+        <p>■ Nvidia 주가가 Lutnick 상무장관의 중국 칩 통제 옹호 발언 이후 급반등했으며, Arm Holdings도 Anthropic과의 협력 소식이 전해지며 강세를 보였음.</p>
+        <p>■ 아리스타 네트웍스(ANET)도 경쟁사 대비 강한 거래일 성과를 기록했음.</p>
+        <p>■ -  Pete Hegseth 국방장관이 드론 조달 기간을 수년에서 수주로 단축하겠다고 발언하면서 AVAV, KTOS 등 드론 관련주가 일제히 상승했음.</p>
+        <p>■ -  CarMax가 가격 경쟁력 및 재고 개선에 기반한 분기 실적 호조를 발표하며 주가가 상승했음.</p>
+        <p>■ -  Micron은 예상을 상회하는 실적 및 가이던스를 발표했음에도 불구하고 주가는 하락했음.</p>
+        </div>
+      </div>
+      <div class="card flow-card" style="display:flex;flex-direction:column;">
+        <div class="flow-title">📈 거래량 및 심리</div>
+        <div class="flow-text flex1">
+        <p>■ 호실적이 이미 상당 부분 주가에 선반영됐다는 시장 판단이 작용한 것으로 분석됨.</p>
+        <p>■ -  사이버 공격이 주간 실업수당 청구 데이터 발표를 교란하는 사건이 발생하면서 사이버보안 섹터에 대한 관심이 높아졌으며, 2027년 성장 유망 섹터로 재조명됐음.</p>
+        <p>■ 역사상 최대 규모인 7조 6,000억 달러 옵션 만기(트리플 위칭)를 앞두고 변동성이 확대될 수 있는 환경이었음에도 불구하고 매수 심리가 압도적으로 우위를 보였음.</p>
+        <p>■ VIX의 14% 급락은 단기 공포 심리의 빠른 해소를 의미했으며, 시장 전문가들은 AI 투자 모멘텀이 2027년까지 이어질 것이라는 낙관론을 제시했음.</p>
+        <p>■ 다만 10년물 금리 상승이 동반되면서 완전한 위험 선호 국면으로의 전환보다는 기술주 중심의 선별적 반등으로 평가됨.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S4: Key Issues -->
+<div class="slide" data-label="주요이슈">
+  <div class="slide-fill">
+    <div class="stag purple">KEY ISSUES</div>
+    <div class="stitle">주요 이슈 및 시장 변동 요인</div>
+    <div style="display:flex;flex-direction:column;gap:12px;flex:1;">
+
+      <div class="card issue-card flex1">
+        <div class="issue-num">1</div>
+        <div><div class="issue-title">AI 낙관론 회복과 기술주 급반등</div>
+        <div class="issue-desc">
+        <p>■ 수주간 연속 하락으로 과매도 국면에 접어든 AI 및 기술주가 이날 일제히 강한 반등에 성공했음.</p>
+        <p>■ "AI 거래에 대한 신뢰가 회복됐다"는 평가가 시장 전반에 확산됐으며, Nvidia를 필두로 반도체·AI 인프라 관련 종목들이 폭등세를 연출했음.</p>
+        <p>■ Yardeni Research 창업자는 "Nvidia는 도전에 직면해 있지만 반드시 극복할 것"이라는 긍정적 전망을 내놨음.</p>
+        <p>■ 시장 전문가들은 데이터센터 구축에 필수적인 전력망 업그레이드 등 AI 인프라 투자 수요가 2027년 이후에도 지속될 것이라는 모멘텀을 확인했음.</p>
+        <p>■ AI 규제가 중국과의 기술 경쟁에서 미국을 뒤처지게 할 수 있다는 경계론이 제기되면서 오히려 규제 완화 기대감이 투자 심리를 자극했음.</p>
+        </div></div>
+      </div>
+      <div class="card issue-card flex1">
+        <div class="issue-num">2</div>
+        <div><div class="issue-title">Nvidia 중국 칩 수출 논란 및 Lutnick 상무장관 청문회</div>
+        <div class="issue-desc">
+        <p>■ 미국 상원 금융위원회에서 Howard Lutnick 상무장관을 상대로 Nvidia 칩의 중국 밀수출 의혹에 대한 강도 높은 질의가 이뤄졌음.</p>
+        <p>■ Kennedy 상원의원은 Lutnick에게 "이건 가짜 뉴스가 아니다"라고 압박했으며, 일부 의원들은 사임을 촉구했음.</p>
+        <p>■ Lutnick은 책임을 부정하며 오히려 Bessent 재무장관 등 타 부처를 겨냥하는 방어적 태도를 취했고, 임박한 기소 가능성을 예고했음.</p>
+        <p>■ 그러나 청문회 과정에서 중국 측으로의 추가 칩 유출을 방지하겠다는 행정부의 의지가 재확인되면서 시장은 이를 Nvidia에 대한 중장기 위협보다는 단기 불확실성 해소 계기로 해석했음.</p>
+        <p>■ 결과적으로 Nvidia 주가는 오히려 급등세로 반응했음.</p>
+        </div></div>
+      </div>
+      <div class="card issue-card flex1">
+        <div class="issue-num">3</div>
+        <div><div class="issue-title">Micron Technology 실적 발표 — '어닝 서프라이즈에도 하락'</div>
+        <div class="issue-desc">
+        <p>■ Micron은 2027 회계연도 1분기 실적 및 다음 분기 가이던스를 모두 시장 추정치를 상회하는 수준으로 발표했음.</p>
+        <p>■ 그러나 주가는 오히려 하락세를 보였음.</p>
+        <p>■ 이는 AI 메모리 수요 호조에 따른 기대치가 이미 충분히 주가에 선반영된 상태였으며, 가이던스 상향폭이 일부 투자자들의 기대치에 미치지 못했다는 평가가 작용한 것으로 분석됨.</p>
+        <p>■ Apple과의 미국산 메모리 파트너십 확대 소식은 중장기 모멘텀으로 긍정 평가됐으나 단기 주가 흐름을 되돌리지는 못했음.</p>
+        <p>■ Micron 사례는 AI 붐 속에서도 개별 종목의 밸류에이션 부담과 기대치 관리가 중요함을 재확인시켜 줬음.</p>
+        </div></div>
+      </div>
+      <div class="card issue-card flex1">
+        <div class="issue-num">4</div>
+        <div><div class="issue-title">역대 최대 규모 옵션 만기($7.6조 트리플 위칭)</div>
+        <div class="issue-desc">
+        <p>■ 이날 만료되는 옵션 명목 규모가 약 7조 6,000억 달러로 역사상 최대치를 기록했음.</p>
+        <p>■ 트리플(혹은 쿼드러플) 위칭 데이에는 통상 변동성이 확대되고 거래량이 급증하는 경향이 있음.</p>
+        <p>■ 시장 하락이 지속되는 국면에서는 풋옵션 만기 처리 과정에서 추가 하락 압력이 발생하기도 하나, 이날은 오히려 대규모 콜옵션 감마 스퀴즈 효과가 반등 폭을 증폭시켰을 가능성이 거론됐음.</p>
+        <p>■ 옵션 만기 이후 포지션 재설정이 이뤄지는 다음 주 초반 시장 방향성이 이번 반등의 지속성을 가늠하는 중요한 분기점이 될 것으로 전망됐음.</p>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S5: Top Movers Up -->
+<div class="slide" data-label="상승특징주">
+  <div class="slide-fill">
+    <div class="stag green">TOP MOVERS</div>
+    <div class="stitle">▲ 상승 특징주 TOP 10</div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:4px;">
+      <div class="mover-row up-row flex1"><span class="m-rank">1</span><div style="flex:1"><div class="m-name">울프스피드 <a href="https://www.tradingview.com/chart/?symbol=WOLF" target="_blank" class="m-ticker-link">WOLF</a></div><div class="m-desc">반도체 기술주로 나스닥 4% 상승을 주도한 기술주 강세장에서 AI 칩 수요 증가에 따른 강력한 상승세를 보였음</div></div><span class="m-pct up">+36.69%</span></div>
+      <div class="mover-row up-row flex1"><span class="m-rank">2</span><div style="flex:1"><div class="m-name">부스트 런 <a href="https://www.tradingview.com/chart/?symbol=BRUN" target="_blank" class="m-ticker-link">BRUN</a></div><div class="m-desc">기술주 반등에 따른 나스닥 집단 상승장에서 기술 기업 테마 호재로 상승했음</div></div><span class="m-pct up">+30.07%</span></div>
+      <div class="mover-row up-row flex1"><span class="m-rank">3</span><div style="flex:1"><div class="m-name">아이엠빅 테라퓨틱스 <a href="https://www.tradingview.com/chart/?symbol=IAM" target="_blank" class="m-ticker-link">IAM</a></div><div class="m-desc">헬스케어 섹터 내 바이오 기업으로 의약품 개발 진행 긍정 평가에 따른 상승했음</div></div><span class="m-pct up">+29.90%</span></div>
+      <div class="mover-row up-row flex1"><span class="m-rank">4</span><div style="flex:1"><div class="m-name">카이버나 테라퓨틱스 <a href="https://www.tradingview.com/chart/?symbol=KYTX" target="_blank" class="m-ticker-link">KYTX</a></div><div class="m-desc">헬스케어 치료제 개발 기업으로 임상 진행 호재에 따른 상승했음</div></div><span class="m-pct up">+26.61%</span></div>
+      <div class="mover-row up-row flex1"><span class="m-rank">5</span><div style="flex:1"><div class="m-name">차지포인트 홀딩스 <a href="https://www.tradingview.com/chart/?symbol=CHPT" target="_blank" class="m-ticker-link">CHPT</a></div><div class="m-desc">전기차 충전 인프라 기업으로 EV 산업 성장과 AI 최적화 기술 도입에 따른 상승했음</div></div><span class="m-pct up">+25.06%</span></div>
+      <div class="mover-row up-row flex1"><span class="m-rank">6</span><div style="flex:1"><div class="m-name">레드캣 홀딩스 <a href="https://www.tradingview.com/chart/?symbol=RCAT" target="_blank" class="m-ticker-link">RCAT</a></div><div class="m-desc">드론 제조사로 국방부가 드론 조달 기간을 단축하겠다는 발표에 따른 국방·항공우주 섹터 상승에 편승했음</div></div><span class="m-pct up">+23.84%</span></div>
+      <div class="mover-row up-row flex1"><span class="m-rank">7</span><div style="flex:1"><div class="m-name">애질리티 로보틱스 <a href="https://www.tradingview.com/chart/?symbol=AGLT" target="_blank" class="m-ticker-link">AGLT</a></div><div class="m-desc">휴머노이드 로봇 개발사로 "90억 달러 규모의 휴머노이드 로봇 사업 전망" 뉴스에 따라 로봇 혁신 테마 주도주로 평가받으며 상승했음</div></div><span class="m-pct up">+23.83%</span></div>
+      <div class="mover-row up-row flex1"><span class="m-rank">8</span><div style="flex:1"><div class="m-name">센추리 테라퓨틱스 <a href="https://www.tradingview.com/chart/?symbol=IPSC" target="_blank" class="m-ticker-link">IPSC</a></div><div class="m-desc">세포 치료 기반 헬스케어 기업으로 재생의학 분야 성장성 평가에 따른 상승했음</div></div><span class="m-pct up">+21.30%</span></div>
+      <div class="mover-row up-row flex1"><span class="m-rank">9</span><div style="flex:1"><div class="m-name">랙스페이스 테크놀로지 <a href="https://www.tradingview.com/chart/?symbol=RXT" target="_blank" class="m-ticker-link">RXT</a></div><div class="m-desc">클라우드 서비스 및 데이터센터 운영사로 AI 인프라 투자 가속화 및 "데이터센터 건설에 필수 자재" 뉴스에 따른 수요 증가에 반응했음</div></div><span class="m-pct up">+20.25%</span></div>
+      <div class="mover-row up-row flex1"><span class="m-rank">10</span><div style="flex:1"><div class="m-name">트룹스 <a href="https://www.tradingview.com/chart/?symbol=TROO" target="_blank" class="m-ticker-link">TROO</a></div><div class="m-desc">금융 서비스 기업으로 기술주 강세와 금융 혁신 테마 긍정 평가에 따른 상승했음</div></div><span class="m-pct up">+19.28%</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S6: Top Movers Down -->
+<div class="slide" data-label="하락특징주">
+  <div class="slide-fill">
+    <div class="stag red">TOP MOVERS</div>
+    <div class="stitle">▼ 하락 특징주 TOP 10</div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:4px;">
+      <div class="mover-row dn-row flex1"><span class="m-rank">1</span><div style="flex:1"><div class="m-name">밀러놀 <a href="https://www.tradingview.com/chart/?symbol=MLKN" target="_blank" class="m-ticker-link">MLKN</a></div><div class="m-desc">가구·인테리어 업체로 경기 둔화 우려와 소비자 내구재 수요 부진에 따른 급락했음</div></div><span class="m-pct dn">-21.45%</span></div>
+      <div class="mover-row dn-row flex1"><span class="m-rank">2</span><div style="flex:1"><div class="m-name">부우우 그룹 <a href="https://www.tradingview.com/chart/?symbol=BUUU" target="_blank" class="m-ticker-link">BUUU</a></div><div class="m-desc">산업재 기업으로 경기 선행 지표 약세와 기업 실적 부진에 따른 하락했음</div></div><span class="m-pct dn">-9.44%</span></div>
+      <div class="mover-row dn-row flex1"><span class="m-rank">3</span><div style="flex:1"><div class="m-name">스튜어즈 <a href="https://www.tradingview.com/chart/?symbol=SWRD" target="_blank" class="m-ticker-link">SWRD</a></div><div class="m-desc">금융 서비스 기업으로 금융 섹터 약세 및 이자율 불확실성에 따른 하락했음</div></div><span class="m-pct dn">-8.91%</span></div>
+      <div class="mover-row dn-row flex1"><span class="m-rank">4</span><div style="flex:1"><div class="m-name">그레일 <a href="https://www.tradingview.com/chart/?symbol=GRAL" target="_blank" class="m-ticker-link">GRAL</a></div><div class="m-desc">혈액 검사 기반 진단 기업으로 임상 결과 미흡 및 규제 이슈에 따른 하락했음</div></div><span class="m-pct dn">-8.52%</span></div>
+      <div class="mover-row dn-row flex1"><span class="m-rank">5</span><div style="flex:1"><div class="m-name">퓨엘셀 에너지 <a href="https://www.tradingview.com/chart/?symbol=FCEL" target="_blank" class="m-ticker-link">FCEL</a></div><div class="m-desc">수소 연료전지 기업으로 정부 에너지 정책 방향 변화 불확실성과 연료전지 산업 경기 둔화에 따른 하락했음</div></div><span class="m-pct dn">-6.55%</span></div>
+      <div class="mover-row dn-row flex1"><span class="m-rank">6</span><div style="flex:1"><div class="m-name">페렐라 와인버그 파트너스 <a href="https://www.tradingview.com/chart/?symbol=PWP" target="_blank" class="m-ticker-link">PWP</a></div><div class="m-desc">투자은행으로 M&A 시장 부진과 금융 서비스 약세에 따른 하락했음</div></div><span class="m-pct dn">-6.50%</span></div>
+      <div class="mover-row dn-row flex1"><span class="m-rank">7</span><div style="flex:1"><div class="m-name">핀볼루션 그룹 <a href="https://www.tradingview.com/chart/?symbol=FINV" target="_blank" class="m-ticker-link">FINV</a></div><div class="m-desc">핀테크 기업으로 중국 금융 시장 경기 부진과 규제 강화 우려에 따른 하락했음</div></div><span class="m-pct dn">-6.33%</span></div>
+      <div class="mover-row dn-row flex1"><span class="m-rank">8</span><div style="flex:1"><div class="m-name">퍼스트 어드밴티지 <a href="https://www.tradingview.com/chart/?symbol=FA" target="_blank" class="m-ticker-link">FA</a></div><div class="m-desc">신원조회 및 배경 검증 서비스 기업으로 경기 침체 우려에 따른 고용 시장 약세에 따른 하락했음</div></div><span class="m-pct dn">-6.18%</span></div>
+      <div class="mover-row dn-row flex1"><span class="m-rank">9</span><div style="flex:1"><div class="m-name">TMC 메탈스 컴퍼니 <a href="https://www.tradingview.com/chart/?symbol=TMC" target="_blank" class="m-ticker-link">TMC</a></div><div class="m-desc">광물 채굴 기업으로 원자재 가격 약세와 광산 개발 지연(콩고 정부의 광산 입찰 취소)에 따른 하락했음</div></div><span class="m-pct dn">-5.70%</span></div>
+      <div class="mover-row dn-row flex1"><span class="m-rank">10</span><div style="flex:1"><div class="m-name">트럼프 미디어 & 테크놀로지 <a href="https://www.tradingview.com/chart/?symbol=DJT" target="_blank" class="m-ticker-link">DJT</a></div><div class="m-desc">통신 미디어 기업으로 광고 수익 부진과 기업 가치평가 하락에 따른 하락했음</div></div><span class="m-pct dn">-5.59%</span></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- S7: 특징섹터 -->
+<div class="slide" data-label="시스·메모" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">시스템 반도체 · 메모리/플래시/SSD/HDD</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">⚙️ 시스템 반도체</div><div class="sector-badge up-b">+10.01%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=NVDA" target="_blank" class="ticker-link">NVDA</a></span><span class="stock-pct up fw8">+11.75%</span><span class="stock-desc">엔비디아 - 클라우드 비즈니스 모델 보고서에 따른 AI 트레이드 랠리 재점화</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=AVGO" target="_blank" class="ticker-link">AVGO</a></span><span class="stock-pct up fw8">+7.87%</span><span class="stock-desc">브로드컴 - TrueSource 오픈소스 데이터 엔진 보안 기능 강화로 엔터프라이즈 고객 확보 기대</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=AMD" target="_blank" class="ticker-link">AMD</a></span><span class="stock-pct up fw8">+11.60%</span><span class="stock-desc">AMD - NVDA 37% 조정 후 밸류에이션 비교에서 상대적 매력도 부상</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ARM" target="_blank" class="ticker-link">ARM</a></span><span class="stock-pct up fw8">+12.77%</span><span class="stock-desc">ARM 홀딩스 - Anthropic AI 계약 체결로 수요 가시성 개선</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=INTC" target="_blank" class="ticker-link">INTC</a></span><span class="stock-pct up fw8">+9.21%</span><span class="stock-desc">인텔 - 차세대 공정 기술 개발 및 경쟁 구도 재편 신호</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=QCOM" target="_blank" class="ticker-link">QCOM</a></span><span class="stock-pct up fw8">+6.87%</span><span class="stock-desc">퀄컴 - TSMC 2nm 텍사스 팹 가동 준비에 따른 차세대 칩 설계 수요 확대</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ AI 데이터센터 투자 가속화 속 엔비디아의 대규모 상승이 반도체 섹터 전반에 긍정 신호로 전이.</p>
+        <p>■ 클라우드 비즈니스 모델 개선 뉴스가 AI 칩 공급 능력 강화로 인식되면서 경쟁사들의 밸류에이션 재평가도 함께 작용.</p>
+        <p>■ ARM의 Anthropic 계약과 QCOM의 차세대 설계 수요 확대는 AI 칩 생태계 확장이 단일 업체가 아닌 전 밸류체인에 걸친 성장으로 진화하고 있음을 시사.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">💾 메모리/플래시/SSD/HDD</div><div class="sector-badge up-b">+7.99%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MU" target="_blank" class="ticker-link">MU</a></span><span class="stock-pct up fw8">+7.24%</span><span class="stock-desc">마이크론 - 애플과 미국 버지니아 팹 메모리 칩 협력 계약 체결, 보이즈 인프라 프로젝트에 $90M 투자 발표</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=STX" target="_blank" class="ticker-link">STX</a></span><span class="stock-pct up fw8">+11.14%</span><span class="stock-desc">씨게이트 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=WDC" target="_blank" class="ticker-link">WDC</a></span><span class="stock-pct up fw8">+9.27%</span><span class="stock-desc">웨스턴 디지털 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=NTAP" target="_blank" class="ticker-link">NTAP</a></span><span class="stock-pct up fw8">+7.39%</span><span class="stock-desc">넷앱 - 거래일 강한 성과로 경쟁사 대비 상승률 확대</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=SNDK" target="_blank" class="ticker-link">SNDK</a></span><span class="stock-pct up fw8">+4.93%</span><span class="stock-desc">샌디스크 - Wells Fargo 목표주가 하향에도 불구하고 2027년 메모리 칩 싸이클 긍정 전망 반영</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 마이크론과 애플의 미국 현지 메모리 협력 계약이 국내 투자 확대와 공급 안정성 강화 신호로 작용.</p>
+        <p>■ HBM 수요 회복 기대감에 메모리 솔루션 전반에 매수세 유입.</p>
+        <p>■ 2027년 메모리 싸이클에 대한 긍정 평가가 STX, WDC 등 비(非)DRAM 솔루션까지 확산되며 섹터 전반에 동반 강세 형성.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S8: 특징섹터 -->
+<div class="slide" data-label="파운·반도" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">파운드리 · 반도체 장비(1)</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 파운드리</div><div class="sector-badge up-b">+7.76%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=TSM" target="_blank" class="ticker-link">TSM</a></span><span class="stock-pct up fw8">+7.10%</span><span class="stock-desc">TSMC ADR - 텍사스 브래조스 카운티에 $22.6B 첨단 웨이퍼 팹 선정, 글로벌 파운드리 공급 능력 강화</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ASX" target="_blank" class="ticker-link">ASX</a></span><span class="stock-pct up fw8">+8.74%</span><span class="stock-desc">ASE 테크놀로지 홀딩 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=UMC" target="_blank" class="ticker-link">UMC</a></span><span class="stock-pct up fw8">+7.29%</span><span class="stock-desc">유나이티드 마이크로 - 자본예산 NT$138.9B 확대 발표, AI 칩용 SiPh 및 고급 패키징 기술 개발 본격화</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=AMKR" target="_blank" class="ticker-link">AMKR</a></span><span class="stock-pct up fw8">+8.33%</span><span class="stock-desc">앰코 테크놀로지 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=GFS" target="_blank" class="ticker-link">GFS</a></span><span class="stock-pct up fw8">+7.32%</span><span class="stock-desc">글로벌파운드리 - 섹터 동반 강세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ TSMC의 텍사스 $22.6B 팹 선정이 글로벌 파운드리 공급 능력 강화 신호로 작용하며 AI 칩 수급 안정성 개선.</p>
+        <p>■ UMC의 자본예산 대폭 확대와 고급 패키징 기술 개발 발표는 차세대 AI 칩 생산 능력 고도화 움직임 반영.</p>
+        <p>■ 파운드리 섹터가 단순 대체 생산에서 AI 칩 최적화 솔루션 제공자로 역할 확대 중.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">⚙️ 반도체 장비(1)</div><div class="sector-badge up-b">+8.42%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ASML" target="_blank" class="ticker-link">ASML</a></span><span class="stock-pct up fw8">+5.02%</span><span class="stock-desc">ASML 홀딩 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=AMAT" target="_blank" class="ticker-link">AMAT</a></span><span class="stock-pct up fw8">+7.11%</span><span class="stock-desc">어플라이드 머티어리얼즈 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=LRCX" target="_blank" class="ticker-link">LRCX</a></span><span class="stock-pct up fw8">+7.99%</span><span class="stock-desc">램 리서치 - 거래일 강한 성과로 경쟁사 대비 상승</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MRVL" target="_blank" class="ticker-link">MRVL</a></span><span class="stock-pct up fw8">+11.02%</span><span class="stock-desc">마벨 테크놀로지 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ONTO" target="_blank" class="ticker-link">ONTO</a></span><span class="stock-pct up fw8">+10.59%</span><span class="stock-desc">온투 이노베이션 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=FORM" target="_blank" class="ticker-link">FORM</a></span><span class="stock-pct up fw8">+8.76%</span><span class="stock-desc">폼팩터 - 2027 미국 Top Manufacturers 순위 선정으로 고급 테스트 솔루션 경쟁력 인정</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 반도체 장비 제조사들이 차세대 공정 기술 개발 및 고급 테스트 솔루션 강화를 통해 첨단반도체 생산 능력 고도화 추진 중.</p>
+        <p>■ 글로벌 파운드리의 미국 투자 확대와 AI 칩 고주파·저전력 요구에 대응하는 공정 기술 수요 증가.</p>
+        <p>■ LRCX와 FORM의 선별적 강세는 경쟁 압력 속 차별화된 기술력 평가 반영.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S9: 특징섹터 -->
+<div class="slide" data-label="반도·전력" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">반도체 장비(2) · 전력반도체</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">⚙️ 반도체 장비(2)</div><div class="sector-badge up-b">+8.59%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CAMT" target="_blank" class="ticker-link">CAMT</a></span><span class="stock-pct up fw8">+7.41%</span><span class="stock-desc">캠텍 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CGNX" target="_blank" class="ticker-link">CGNX</a></span><span class="stock-pct up fw8">+3.84%</span><span class="stock-desc">코그넥스 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ACMR" target="_blank" class="ticker-link">ACMR</a></span><span class="stock-pct up fw8">+7.59%</span><span class="stock-desc">ACM 리서치 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=AEHR" target="_blank" class="ticker-link">AEHR</a></span><span class="stock-pct up fw8">+13.12%</span><span class="stock-desc">에흐르 테스트 - 메모리 테스트 솔루션 수요 확대로 고성장주 재평가</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ICHR" target="_blank" class="ticker-link">ICHR</a></span><span class="stock-pct up fw8">+11.32%</span><span class="stock-desc">아이코아 홀딩스 - 메모리 장비 사이클 익스포저의 마진 경로 개선으로 매력도 부상</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=UCTT" target="_blank" class="ticker-link">UCTT</a></span><span class="stock-pct up fw8">+8.26%</span><span class="stock-desc">울트라 클린 홀딩스 - 섹터 동반 강세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 메모리 반도체 사이클 회복에 따른 테스트 및 검사 장비 수요 본격화.</p>
+        <p>■ ICHR의 메모리 사이클 익스포저 마진 경로 호전 평가가 메모리 장비 섹터 전반의 수익성 개선 신호로 전이.</p>
+        <p>■ 2027년 메모리 싸이클에 대한 긍정 평가가 차세대 테스트 솔루션의 필요성으로까지 확산되며 고마진 장비 판매 기대감 형성.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">⚙️ 전력반도체</div><div class="sector-badge up-b">+13.37%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ADI" target="_blank" class="ticker-link">ADI</a></span><span class="stock-pct up fw8">+6.96%</span><span class="stock-desc">애널로그 디바이시스 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=NXPI" target="_blank" class="ticker-link">NXPI</a></span><span class="stock-pct up fw8">+7.96%</span><span class="stock-desc">NXP 세미콘덕터 - Roth 증권사 강기 평가, 2028년까지 20% 연간 EPS 성장 전망</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=STM" target="_blank" class="ticker-link">STM</a></span><span class="stock-pct up fw8">+6.02%</span><span class="stock-desc">ST 마이크로 - AWS와 AI 데이터센터 클라우드 광학 상호연결용 레이저 대규모 공급 계약 체결</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=WOLF" target="_blank" class="ticker-link">WOLF</a></span><span class="stock-pct up fw8">+36.69%</span><span class="stock-desc">울프스피드 - 미크론과 $600M 고급 칩 거래 파트너십 체결</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=AOSL" target="_blank" class="ticker-link">AOSL</a></span><span class="stock-pct up fw8">+11.87%</span><span class="stock-desc">알파 앤 오메가 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=NVTS" target="_blank" class="ticker-link">NVTS</a></span><span class="stock-pct up fw8">+10.69%</span><span class="stock-desc">나비타스 - 섹터 동반 강세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 미크론-울프스피드 $600M 칩 거래와 STM의 AWS AI 데이터센터 광학 공급 계약이 전력반도체 수요 확대 신호로 작용.</p>
+        <p>■ 엔터프라이즈 AI 인프라 투자 가속화에 따라 전력 효율 반도체의 중요성 부상.</p>
+        <p>■ NXP의 강기 평가와 20% 연간 성장 전망은 차세대 AI 아키텍처에 최적화된 전력 솔루션의 경쟁력 강화 반영.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S10: 특징섹터 -->
+<div class="slide" data-label="반도·네트" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">반도체 (통합) · 네트워크 장비</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">⚙️ 반도체 (통합)</div><div class="sector-badge up-b">+11.41%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ADI" target="_blank" class="ticker-link">ADI</a></span><span class="stock-pct up fw8">+6.96%</span><span class="stock-desc">애널로그 디바이시스 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MPWR" target="_blank" class="ticker-link">MPWR</a></span><span class="stock-pct up fw8">+11.38%</span><span class="stock-desc">모놀리식 파워 - 거래일 강한 성과로 전력 관리 솔루션 수요 가시성 확대</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=NXPI" target="_blank" class="ticker-link">NXPI</a></span><span class="stock-pct up fw8">+7.96%</span><span class="stock-desc">NXP 세미콘덕터 - 2028년 20% EPS 성장 전망</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ALAB" target="_blank" class="ticker-link">ALAB</a></span><span class="stock-pct up fw8">+14.66%</span><span class="stock-desc">아스테라 랩스 - 고성능 아날로그 칩 AI 데이터센터 수요 반영</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=SITM" target="_blank" class="ticker-link">SITM</a></span><span class="stock-pct up fw8">+13.89%</span><span class="stock-desc">Si타임 - 프리미엄 타이밍·싱크로 솔루션 차세대 칩 설계 수요 반영</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MXL" target="_blank" class="ticker-link">MXL</a></span><span class="stock-pct up fw8">+13.62%</span><span class="stock-desc">맥스리니어 - 고속 신호처리 칩 수요 회복 신호</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ AI 데이터센터 투자 가속화 속 아날로그·혼합신호 칩의 고부가가치화 추진력 강화.</p>
+        <p>■ MPWR, ALAB, SITM, MXL의 고율 상승은 전력 관리, 타이밍 제어, 신호처리 등 세부 영역별 칩 설계 고도화에 따른 프리미엄 가격 형성 반영.</p>
+        <p>■ 단순 로직 칩 수요뿐 아니라 아날로그 역할 확대로 반도체 섹터 수익성 개선 가속.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 네트워크 장비</div><div class="sector-badge up-b">+5.17%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CSCO" target="_blank" class="ticker-link">CSCO</a></span><span class="stock-pct up fw8">+4.22%</span><span class="stock-desc">시스코 - AI 분석가 Top Stock Pick으로 Broadcom, Microsoft와 함께 추천</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ANET" target="_blank" class="ticker-link">ANET</a></span><span class="stock-pct up fw8">+7.62%</span><span class="stock-desc">아리스타 네트웍스 - 거래일 강한 성과로 경쟁사 대비 상승</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=HPE" target="_blank" class="ticker-link">HPE</a></span><span class="stock-pct up fw8">+6.29%</span><span class="stock-desc">휴렛패커드 - 일본 I-NET Corp이 클라우드 서비스 플랫폼에 HPE Morpheus 채택</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=NOK" target="_blank" class="ticker-link">NOK</a></span><span class="stock-pct up fw8">+5.98%</span><span class="stock-desc">노키아 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ERIC" target="_blank" class="ticker-link">ERIC</a></span><span class="stock-pct up fw8">+1.73%</span><span class="stock-desc">에릭슨 - 섹터 동반 강세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ AI 데이터센터 인프라 투자에 따른 고성능 네트워크 장비 수요 급증.</p>
+        <p>■ HPE의 클라우드 플랫폼 채택 사례 확산은 네트워크 가상화·오토메이션 솔루션 도입이 엔터프라이즈 표준화되고 있음을 의미.</p>
+        <p>■ CSCO의 Top Stock Pick 선정이 네트워크 인프라 업계의 AI 시대 적응 능력 평가 반영.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S11: 특징섹터 -->
+<div class="slide" data-label="광통·냉각" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">광통신 · 냉각시스템</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 광통신</div><div class="sector-badge up-b">+18.27%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=APH" target="_blank" class="ticker-link">APH</a></span><span class="stock-pct up fw8">+5.15%</span><span class="stock-desc">암페놀 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MRVL" target="_blank" class="ticker-link">MRVL</a></span><span class="stock-pct up fw8">+11.02%</span><span class="stock-desc">마벨 테크놀로지 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=GLW" target="_blank" class="ticker-link">GLW</a></span><span class="stock-pct up fw8">+6.06%</span><span class="stock-desc">코닝 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=OCC" target="_blank" class="ticker-link">OCC</a></span><span class="stock-pct up fw8">+59.75%</span><span class="stock-desc">옵티컬 케이블 - 회계분기 기록 연간 매출 $90.1M 달성 및 흑자 복귀, 가속화되는 성장과 마진 개선</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CRDO" target="_blank" class="ticker-link">CRDO</a></span><span class="stock-pct up fw8">+15.66%</span><span class="stock-desc">크레도 테크놀로지 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=AAOI" target="_blank" class="ticker-link">AAOI</a></span><span class="stock-pct up fw8">+12.00%</span><span class="stock-desc">어플라이드 옵토 - 섹터 동반 강세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ OCC의 기록적 분기 실적과 흑자 복귀가 광통신 섹터 심리 전환점으로 작용.</p>
+        <p>■ AI 데이터센터의 광학 상호연결 수요 확대가 광섬유·커넥터 솔루션 판매 증가로 가시화.</p>
+        <p>■ 종전 주문 감소 우려에서 벗어나 차세대 AI 인프라 투자 중심지로 광통신 섹터 재평가 모멘텀 형성.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 냉각시스템</div><div class="sector-badge up-b">+3.99%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=EQIX" target="_blank" class="ticker-link">EQIX</a></span><span class="stock-pct up fw8">+1.46%</span><span class="stock-desc">이퀴닉스 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=JCI" target="_blank" class="ticker-link">JCI</a></span><span class="stock-pct up fw8">+2.71%</span><span class="stock-desc">존슨 컨트롤스 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=SMCI" target="_blank" class="ticker-link">SMCI</a></span><span class="stock-pct up fw8">+10.42%</span><span class="stock-desc">슈퍼 마이크로 - 초대용량 20PB 올플래시 스토리지 서버 발표, 최대 160 NVMe SSD 지원, 42U 랙 대비 90% 전력·냉각 절감</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=VRT" target="_blank" class="ticker-link">VRT</a></span><span class="stock-pct up fw8">+5.08%</span><span class="stock-desc">버티브 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=EME" target="_blank" class="ticker-link">EME</a></span><span class="stock-pct up fw8">+4.30%</span><span class="stock-desc">엠코 그룹 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=TT" target="_blank" class="ticker-link">TT</a></span><span class="stock-pct dn fw8">-0.02%</span><span class="stock-desc">트레인 테크놀로지 - 개별 재료 없이 지수 흐름에 연동</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 슈퍼마이크로의 초고용량 20PB 올플래시 스토리지 서버 발표로 AI 데이터센터 냉각·전력 효율화 솔루션 수요 본격화.</p>
+        <p>■ 42U 랙 대비 90% 전력 절감이라는 에너지 효율성 개선이 기술 차별화로 평가.</p>
+        <p>■ AI 훈련 모델 대형화에 따른 대용량 스토리지 필요성 증가가 냉각 솔루션 판매 확대로 연쇄.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S12: 특징섹터 -->
+<div class="slide" data-label="소프·석유" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">소프트웨어 · 석유/정유</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">💻 소프트웨어</div><div class="sector-badge up-b">+4.58%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MSFT" target="_blank" class="ticker-link">MSFT</a></span><span class="stock-pct up fw8">+4.00%</span><span class="stock-desc">마이크로소프트 - Ingext AI SOC 클라우드 탐지·대응 솔루션 출시, Microsoft 365 환경 보안 자동화 강화</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=PLTR" target="_blank" class="ticker-link">PLTR</a></span><span class="stock-pct up fw8">+6.47%</span><span class="stock-desc">팔란티어 - Alex Karp CEO 발언으로 주권 AI 경쟁력 강조, 복제품 제한 신호</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=PANW" target="_blank" class="ticker-link">PANW</a></span><span class="stock-pct up fw8">+2.35%</span><span class="stock-desc">팔로 알토 - Clutch Security 인수로 AI Agent Identity 발견·보안 기능 강화</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CRWV" target="_blank" class="ticker-link">CRWV</a></span><span class="stock-pct up fw8">+9.44%</span><span class="stock-desc">코어위브 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=DDOG" target="_blank" class="ticker-link">DDOG</a></span><span class="stock-pct up fw8">+8.01%</span><span class="stock-desc">데이터도그 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ORCL" target="_blank" class="ticker-link">ORCL</a></span><span class="stock-pct up fw8">+6.75%</span><span class="stock-desc">오라클 - 아이오와 베텐도르프 시가 Oracle NetSuite 유틸리티 청구 배포 확대</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=SPOT" target="_blank" class="ticker-link">SPOT</a></span><span class="stock-pct dn fw8">-4.96%</span><span class="stock-desc">스포티파이 - 개별 약세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ AI 보안 솔루션(AI SOC, AI Agent Identity, Sovereign AI)에 대한 엔터프라이즈 투자 확대 신호 본격화.</p>
+        <p>■ PANW의 Clutch Security 인수와 MSFT의 AI SOC 출시가 사이버보안 업계의 AI 전환 가속화 반영.</p>
+        <p>■ PLTR의 CEO 발언은 소유권 기반 AI 솔루션 시장 형성 신호로 평가되며 소프트웨어 섹터의 고마진화 추진력 강화.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 석유/정유</div><div class="sector-badge up-b">+4.25%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=XOM" target="_blank" class="ticker-link">XOM</a></span><span class="stock-pct up fw8">+2.20%</span><span class="stock-desc">엑슨모빌 - 파푸아 LNG 프로젝트 최종 승인, 연간 600만톤 규모, 2031년 가동 목표 확정</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CVX" target="_blank" class="ticker-link">CVX</a></span><span class="stock-pct up fw8">+2.04%</span><span class="stock-desc">셰브론 - 2027 Goldman Sachs Energy 컨퍼런스 키노트 참여 예정, 중동 주요 광구 계약 협상 진행</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=COP" target="_blank" class="ticker-link">COP</a></span><span class="stock-pct up fw8">+2.86%</span><span class="stock-desc">코노코필립스 - 4분기 실적 발표 2월 4일 예정으로 투자자 신뢰 재개</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=YPF" target="_blank" class="ticker-link">YPF</a></span><span class="stock-pct up fw8">+6.69%</span><span class="stock-desc">YPF ADR - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=DK" target="_blank" class="ticker-link">DK</a></span><span class="stock-pct up fw8">+5.85%</span><span class="stock-desc">델렉 US - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=PARR" target="_blank" class="ticker-link">PARR</a></span><span class="stock-pct up fw8">+5.84%</span><span class="stock-desc">파 퍼시픽 - 섹터 동반 강세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 엑스모빌의 파푸아 LNG 프로젝트 최종 승인(2031년 가동)과 중동 광구 계약 협상 진행으로 글로벌 에너지 공급 안정성 강화 신호.</p>
+        <p>■ 대형 석유사의 프로젝트 파이프라인 가시성 향상이 유가 가격 경제학 개선과 함께 작용.</p>
+        <p>■ 에너지 수급 균형 개선 전망이 석유 섹터 전반에 매수세 유입.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S13: 특징섹터 -->
+<div class="slide" data-label="원자·신재" data-sector-dir="mixed">
+  <div class="slide-fill">
+    <div class="stag purple">특징섹터</div>
+    <div class="stitle">원자력 · 신재생에너지</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 원자력</div><div class="sector-badge up-b">+5.22%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=GEV" target="_blank" class="ticker-link">GEV</a></span><span class="stock-pct up fw8">+4.97%</span><span class="stock-desc">GE 버노바 - 배당금 인상이 차별화된 전략으로 평가, 주가 지원</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=NEE" target="_blank" class="ticker-link">NEE</a></span><span class="stock-pct up fw8">+1.55%</span><span class="stock-desc">넥스트에라 - 신재생에너지 정책 데드라인 관련 기대감</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=DUK" target="_blank" class="ticker-link">DUK</a></span><span class="stock-pct up fw8">+1.10%</span><span class="stock-desc">듀크 에너지 - Duke Energy Florida의 $1.5M 지역사회 투자 발표로 운영 신뢰성 강화 신호</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=OKLO" target="_blank" class="ticker-link">OKLO</a></span><span class="stock-pct up fw8">+8.71%</span><span class="stock-desc">오클로 - Lightbridge와 협력 확대, 우라늄 공급·연료 테스팅·재활용 연구 2027~2029년 추진</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=NNE" target="_blank" class="ticker-link">NNE</a></span><span class="stock-pct up fw8">+8.64%</span><span class="stock-desc">나노 뉴클리어 - 2026년 회계연도 진전 및 2027년 비즈니스 전망 긍정 평가</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CEG" target="_blank" class="ticker-link">CEG</a></span><span class="stock-pct up fw8">+6.36%</span><span class="stock-desc">콘스텔레이션 - Project Atlas AI 활용 원자력 발전소 운영 효율화 프로젝트 본격화</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 소형모듈로(SMR) 정책 지원 기대감과 AI 활용 원자력 운영 효율화 움직임으로 원자력 에너지 renaissance 본격화 신호.</p>
+        <p>■ OKLO-Lightbridge 연료 공급 협력 확대와 CEG의 AI 운영 프로젝트는 원전의 경제성과 운영 신뢰성 양쪽 모두 향상 가능성 제시.</p>
+        <p>■ 차세대 소형 원전과 AI 운영 최적화가 결합된 에너지 솔루션으로 평가 받으며 섹터 선별 매수 신호.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 신재생에너지</div><div class="sector-badge dn-b">-0.32%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=NEE" target="_blank" class="ticker-link">NEE</a></span><span class="stock-pct up fw8">+1.55%</span><span class="stock-desc">넥스트에라 - 신재생에너지 정책 데드라인(BAAJA) 관련 불확실성 속 대형주 안정성 평가</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=FSLR" target="_blank" class="ticker-link">FSLR</a></span><span class="stock-pct up fw8">+5.46%</span><span class="stock-desc">퍼스트 솔라 - 신재생에너지 정책 데드라인 관련 기대감</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=NXT" target="_blank" class="ticker-link">NXT</a></span><span class="stock-pct up fw8">+3.30%</span><span class="stock-desc">넥스트파워 - 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=SHLS" target="_blank" class="ticker-link">SHLS</a></span><span class="stock-pct up fw8">+7.91%</span><span class="stock-desc">숄즈 테크놀로지 - 태양광 선도 기업으로 선별 수요 집중</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=RUN" target="_blank" class="ticker-link">RUN</a></span><span class="stock-pct up fw8">+7.83%</span><span class="stock-desc">선런 - 풍력·태양광 통합 솔루션 기업으로 차별화 평가</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=TE" target="_blank" class="ticker-link">TE</a></span><span class="stock-pct dn fw8">-27.96%</span><span class="stock-desc">T1 에너지 - 회계/SEC 감시 대상(Section 45X 세금공제 공시), $80.25M 에쿼티 오퍼링 가격 결정으로 희석 우려</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 신재생에너지 정책 데드라인 불확실성이 섹터 내 편차 확대 유발하나, SHLS와 RUN의 7% 초과 상승은 태양광·풍력 선도 기업의 기술력 및 시장 점유율 평가 강화 신호 반영.</p>
+        <p>■ TE의 SEC 감시 및 에쿼티 오퍼링은 개별 신용 리스크 프리미엄이지만, 정책 불확실성 속 기술 차별화 기업으로의 자본 쏠림 현상 가속.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S14: 특징섹터 -->
+<div class="slide" data-label="미국·미국" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">미국 시총 21-30위 · 미국 시총 31-40위</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 미국 시총 21-30위</div><div class="sector-badge up-b">+3.15%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ORCL" target="_blank" class="ticker-link">ORCL</a></span><span class="stock-pct up fw8">+6.75%</span><span class="stock-desc">오라클 - 오라클 넷스위트 정부용 소프트웨어 배포로 금융투명성 솔루션 수요 반영</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=PLTR" target="_blank" class="ticker-link">PLTR</a></span><span class="stock-pct up fw8">+6.47%</span><span class="stock-desc">팔란티어 테크놀로지스 - CEO의 주권 AI 경쟁력 강조와 모방 불가능성 차별성 부각</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CSCO" target="_blank" class="ticker-link">CSCO</a></span><span class="stock-pct up fw8">+4.22%</span><span class="stock-desc">시스코 시스템즈 - AI 전문가의 상위 종목 선정으로 네트워킹 중요도 확대 신호 작용</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=GE" target="_blank" class="ticker-link">GE</a></span><span class="stock-pct up fw8">+3.64%</span><span class="stock-desc">GE 에어로스페이스 - GE 버노바 배당 2배 인상으로 에너지 부문 호황 기대감 유입</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MRK" target="_blank" class="ticker-link">MRK</a></span><span class="stock-pct up fw8">+2.70%</span><span class="stock-desc">머크 앤 코 - 머크·모더나 2상 임상 긍정 결과로 종양 백신 개발 진전 신호 작용</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=PANW" target="_blank" class="ticker-link">PANW</a></span><span class="stock-pct up fw8">+2.35%</span><span class="stock-desc">팔로 알토 네트웍스 - 클러치 보안 인수를 통한 AI 에이전트 보안 플랫폼 강화</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=PG" target="_blank" class="ticker-link">PG</a></span><span class="stock-pct dn fw8">-0.51%</span><span class="stock-desc">P&G - 개별 재료 없이 소비필수 섹터 약한 흐름 반영</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=KO" target="_blank" class="ticker-link">KO</a></span><span class="stock-pct dn fw8">-0.38%</span><span class="stock-desc">코카콜라 - 개별 재료 없이 소비필수 섹터 약한 흐름 반영</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 엔터프라이즈 AI 솔루션 확대가 소프트웨어 주도 종목의 강세 견인했음.</p>
+        <p>■ 오라클의 금융 투명성 플랫폼 확산과 팔란티어의 주권 AI 차별성 강조로 기업용 AI 솔루션 수요 본격화 신호 작용.</p>
+        <p>■ 헬스케어 분야에서 머크의 2상 임상 성공으로 개인맞춤형 종양 백신 개발 가능성 제시.</p>
+        <p>■ 사이버보안 역시 AI 에이전트 보안 필요성 확대에 따른 M&A 활동으로 업황 선회 의지 반영.</p>
+        <p>■ 반면 소비필수재는 금리 경로 불확실성 속 약한 흐름 지속하며 기술·산업주와의 성과 격차 확대 중.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 미국 시총 31-40위</div><div class="sector-badge up-b">+4.75%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=INTC" target="_blank" class="ticker-link">INTC</a></span><span class="stock-pct up fw8">+9.21%</span><span class="stock-desc">인텔 - 반도체 주가 반등 기대와 소송 과정 중 가치 재평가 작용</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ANET" target="_blank" class="ticker-link">ANET</a></span><span class="stock-pct up fw8">+7.62%</span><span class="stock-desc">아리스타 네트웍스 - AI 데이터센터 네트워킹 수요 지속으로 경쟁사 대비 아웃퍼폼</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=TXN" target="_blank" class="ticker-link">TXN</a></span><span class="stock-pct up fw8">+6.45%</span><span class="stock-desc">텍사스 인스트루먼트 - 경쟁사 대비 약한 흐름 중 개별 모멘텀으로 순간 상승 형성</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MS" target="_blank" class="ticker-link">MS</a></span><span class="stock-pct up fw8">+3.99%</span><span class="stock-desc">모간스탠리 - 성장·혁신 투자전략이 핀테크 플랫폼 램프에 추가 투자 단행하며 벤처캐피탈 활동 활발화 신호</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=UNH" target="_blank" class="ticker-link">UNH</a></span><span class="stock-pct up fw8">+3.03%</span><span class="stock-desc">유나이티드헬스 - 2026년 수익 전망 상향 및 2027년 보수적 매출 전망으로 실적 신뢰도 제고</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=BAC" target="_blank" class="ticker-link">BAC</a></span><span class="stock-pct up fw8">+2.97%</span><span class="stock-desc">뱅크오브아메리카 - 1월·2월 선호주 배당 선언으로 주주환원 의지 강화 반영</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=RTX" target="_blank" class="ticker-link">RTX</a></span><span class="stock-pct dn fw8">-0.01%</span><span class="stock-desc">RTX - 독일 패트리엇 미사일 시스템 1.9B 달러 계약 수주에도 지수 흐름 연동</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 금융·헬스케어 실적 개선 뉴스가 반도체 주가목표 인하 우려를 상쇄하며 시총 상위권 방어 작용.</p>
+        <p>■ 모간스탠리의 벤처캐피탈 투자 확대와 유나이티드헬스의 수익 가이던스 상향으로 금융·헬스케어 섹터 성장성 재평가 신호 반영.</p>
+        <p>■ 반도체 약세 중에도 AI 데이터센터 수요 지속 기대로 단기 반등세 형성했음.</p>
+        <p>■ 뱅크오브아메리카의 선호주 배당 선언으로 금융 주식의 현금 수익률 매력 강화.</p>
+        <p>■ 방위산업 호황에도 RTX의 소폭 보합은 개별 뉴스 소화 완료 의미.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S15: 특징섹터 -->
+<div class="slide" data-label="미국·풍력" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">미국 시총 41-50위 · 풍력에너지</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 미국 시총 41-50위</div><div class="sector-badge up-b">+3.32%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=LRCX" target="_blank" class="ticker-link">LRCX</a></span><span class="stock-pct up fw8">+7.99%</span><span class="stock-desc">램 리서치 - 경쟁사 대비 약한 흐름 중 메모리 장비 수요 회복 신호 반영</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=AMAT" target="_blank" class="ticker-link">AMAT</a></span><span class="stock-pct up fw8">+7.11%</span><span class="stock-desc">어플라이드 머티어리얼즈 - 개별 재료 없이 반도체 장비 섹터 동반 상승</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CAT" target="_blank" class="ticker-link">CAT</a></span><span class="stock-pct up fw8">+4.59%</span><span class="stock-desc">캐터필러 - 다우지수 263포인트 랠리 주도로 경기 회복 기대 반영</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=WFC" target="_blank" class="ticker-link">WFC</a></span><span class="stock-pct up fw8">+3.65%</span><span class="stock-desc">웰스파고 - 반도체 주가목표 대폭 인하 주도 중에도 금융주 동반 강세로 선방</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=GS" target="_blank" class="ticker-link">GS</a></span><span class="stock-pct up fw8">+2.72%</span><span class="stock-desc">골드만삭스 - 클리브랜드 클리프스 주가 반등 베팅으로 철강 경기 회복 전망 제시</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CRWD" target="_blank" class="ticker-link">CRWD</a></span><span class="stock-pct up fw8">+2.54%</span><span class="stock-desc">크라우드스트라이크 - 팔로 알토와의 AI 보안 모트 비교로 플랫폼 경쟁력 평가</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=NFLX" target="_blank" class="ticker-link">NFLX</a></span><span class="stock-pct up fw8">+1.48%</span><span class="stock-desc">넷플릭스 - NBC유니버설 합병 시나리오 논의로 미디어 M&A 활동 기대감 유입</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=IBM" target="_blank" class="ticker-link">IBM</a></span><span class="stock-pct up fw8">+1.14%</span><span class="stock-desc">IBM - 다우지수 150포인트 상승 주도로 기업용 소프트웨어 수요 신호 작용</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=AMGN" target="_blank" class="ticker-link">AMGN</a></span><span class="stock-pct up fw8">+1.08%</span><span class="stock-desc">암젠 - 개별 재료 없이 대형 헬스케어 동반 흐름</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=LIN" target="_blank" class="ticker-link">LIN</a></span><span class="stock-pct up fw8">+0.89%</span><span class="stock-desc">린드 - 개별 재료 없이 산업 경기 선행주 동반 상승</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 반도체 장비와 산업주 반등이 경기 회복 신호로 작용하며 광폭 상승 구간 형성했음.</p>
+        <p>■ 램 리서치·어플라이드 머티어리얼즈의 메모리 장비 수요 회복과 캐터필러의 다우 지수 주도는 AI 데이터센터 투자 확대와 인프라 경기 개선 기대 반영.</p>
+        <p>■ 금융 섹터은 반도체 약세 중에도 경제 펀더멘털 강점으로 선방하며 경기민감주의 선도 역할 작용.</p>
+        <p>■ 미디어·엔터테인먼트는 NBC유니버설 합병 논의로 대형 M&A 기대감 형성.</p>
+        <p>■ 헬스케어·산업 소재주들은 개별 재료 없이 경기 선행 상승장에 동반 편입되며 광폭 강세 구간 완성.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 풍력에너지</div><div class="sector-badge up-b">+7.04%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ENLT" target="_blank" class="ticker-link">ENLT</a></span><span class="stock-pct up fw8">+10.03%</span><span class="stock-desc">엔라이트 리뉴어블 에너지 - 독일 재생에너지 기업 EEF 90% 인수 협약으로 유럽 사업 확대</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=BWEN" target="_blank" class="ticker-link">BWEN</a></span><span class="stock-pct up fw8">+9.22%</span><span class="stock-desc">브로드윈드 에너지 - 풍력 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=PPA" target="_blank" class="ticker-link">PPA</a></span><span class="stock-pct up fw8">+1.87%</span><span class="stock-desc">PPA - 풍력 섹터 동반 강세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ ENLT의 유럽 사업 확장 소식이 풍력에너지 섹터 전반에 긍정적 신호로 작용.</p>
+        <p>■ 글로벌 재생에너지 포트폴리오 다각화 추진이 섹터 성장성 뒷받침.</p>
+        <p>■ 7개 종목 중 6개 상승으로 매수 심리 확산 형태.</p>
+        <p>■ 미국-유럽 간 재생에너지 투자 연계 강화가 장기 성장 동력 형성.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S16: 특징섹터 -->
+<div class="slide" data-label="전력·연료" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">전력인프라 · 연료전지</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">🔋 전력인프라</div><div class="sector-badge up-b">+6.33%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=PWR" target="_blank" class="ticker-link">PWR</a></span><span class="stock-pct up fw8">+7.67%</span><span class="stock-desc">콴타 서비스 - AI 인프라 투자 따른 전력망 확대 직수 혜택</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ETN" target="_blank" class="ticker-link">ETN</a></span><span class="stock-pct up fw8">+5.22%</span><span class="stock-desc">이튼 - AI 데이터센터용 NeoCore 고체 변압기 플랫폼 출시</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=AGX" target="_blank" class="ticker-link">AGX</a></span><span class="stock-pct up fw8">+6.10%</span><span class="stock-desc">아간 - 전력인프라 동반 강세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ ETN의 AI 데이터센터 전용 고체 변압기 신제품 출시가 전력인프라 수요 확대 선도.</p>
+        <p>■ AI 서버 고전력 소비 대응 차세대 송배전 장비 도입 필요성 부각.</p>
+        <p>■ 12개 종목 모두 상승하며 AI 데이터센터 건설 붐에 따른 전력 인프라 투자 필수성 반영.</p>
+        <p>■ 에너지 전환 과정에서 송배전 고도화 필요 업황과 맞물려 섹터 위상 강화.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 연료전지</div><div class="sector-badge up-b">+3.40%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=BE" target="_blank" class="ticker-link">BE</a></span><span class="stock-pct up fw8">+10.51%</span><span class="stock-desc">블룸 에너지 - AI 인프라 주도 편입으로 수소 에너지 솔루션 수요 확산</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=PLUG" target="_blank" class="ticker-link">PLUG</a></span><span class="stock-pct up fw8">+7.00%</span><span class="stock-desc">플러그 파워 - 산업용 가스 회사에 수소 액화 장비 15톤/일 규모 판매</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CMI" target="_blank" class="ticker-link">CMI</a></span><span class="stock-pct up fw8">+2.65%</span><span class="stock-desc">커민스 - 연료전지 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=FCEL" target="_blank" class="ticker-link">FCEL</a></span><span class="stock-pct dn fw8">-6.55%</span><span class="stock-desc">퓨얼셀 에너지 - 데이터센터 배송 확대에도 개별 조정 국면</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ BE와 PLUG의 AI 데이터센터 전력 수요 충족 뉴스가 수소 연료전지의 전략적 가치 부각.</p>
+        <p>■ PLUG의 산업용 수소 액화 시스템 추가 판매 성사로 비전력 부문 사업 확대 신호.</p>
+        <p>■ FCEL의 데이터센터 배송 확대와 제조 규모 증설 발표도 긍정 신호이나 단기 조정 국면 존재.</p>
+        <p>■ 5개 중 4개 상승으로 연료전지를 2차 전력 솔루션으로 인식하는 기관 수요 형성.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S17: 특징섹터 -->
+<div class="slide" data-label="방산·산업" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">방산/군수 · 산업재/기계/방위</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 방산/군수</div><div class="sector-badge up-b">+0.98%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=PLTR" target="_blank" class="ticker-link">PLTR</a></span><span class="stock-pct up fw8">+6.47%</span><span class="stock-desc">팔란티어 테크놀로지스 - 주권 AI 기술 독점성으로 모방 제품 대비 차별성 강조</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=KTOS" target="_blank" class="ticker-link">KTOS</a></span><span class="stock-pct up fw8">+3.36%</span><span class="stock-desc">크라토스 디펜스 & 시큐리티 솔루션 - 국방부 드론 조달 연간→주간 단축 정책 직수혜</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MOBX" target="_blank" class="ticker-link">MOBX</a></span><span class="stock-pct dn fw8">-6.90%</span><span class="stock-desc">모빅스 랩스 - 방산 섹터 내 개별 조정</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ Pete Hegseth 국방부 인수인계자의 드론 조달 기간 단축 선언(연간→주간)이 KTOS 같은 군용 드론 제조사에 긍정 신호로 작용.</p>
+        <p>■ PLTR의 주권 AI 플랫폼 이슈도 국방 디지털화 수요와 맞물려 강세 형성.</p>
+        <p>■ 12개 중 9개 상승이나 GD는 모건스탠리 다운그레이드 영향으로 보합 국면.</p>
+        <p>■ 단기 드론 조달 가속화와 중기 AI 무기 시스템 개발이 방산 섹터 양축으로 기능.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 산업재/기계/방위</div><div class="sector-badge up-b">+3.54%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CAT" target="_blank" class="ticker-link">CAT</a></span><span class="stock-pct up fw8">+4.59%</span><span class="stock-desc">캐터필러 - AI 데이터센터 건설 붐의 중장비 수요 직수혜</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=GE" target="_blank" class="ticker-link">GE</a></span><span class="stock-pct up fw8">+3.64%</span><span class="stock-desc">GE 에어로스페이스 - 순환 경제 전환 및 유틸리티 사업 가치 재평가</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=HON" target="_blank" class="ticker-link">HON</a></span><span class="stock-pct up fw8">+2.39%</span><span class="stock-desc">허니웰 인터내셔널 - 산업재 섹터 동반 강세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ CAT의 도우 평균 263포인트 상승 주도주 편입으로 AI 인프라 투자 과정에서 중장비 수요 본격화 반영.</p>
+        <p>■ GE는 풍력·수소·핵심 발전사업 포트폴리오 가치 재평가와 배당금 100% 증액으로 에너지 전환 혜택 주식.</p>
+        <p>■ 8개 중 7개 상승하나 RTX는 독일 Patriot 미사일 1.9억 달러 계약에도 개별 조정.</p>
+        <p>■ 인프라 투자 가시화에 따른 대형 기계·기구 필수재 역할 강화.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S18: 특징섹터 -->
+<div class="slide" data-label="우주·드론" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">우주항공산업 · 드론/UAM</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 우주항공산업</div><div class="sector-badge up-b">+9.19%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=RKLB" target="_blank" class="ticker-link">RKLB</a></span><span class="stock-pct up fw8">+5.50%</span><span class="stock-desc">로켓 랩 - 이리듐 인수 완료로 위성 제조·발사·운영 통합 체계 구축</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=RDW" target="_blank" class="ticker-link">RDW</a></span><span class="stock-pct up fw8">+9.30%</span><span class="stock-desc">RDW - 우주항공 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ASTS" target="_blank" class="ticker-link">ASTS</a></span><span class="stock-pct up fw8">+12.77%</span><span class="stock-desc">ASTS 스페이스모바일 - FirstNet AT&T와 위성 음성·데이터 핸드오프 기술 완성</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ RKLB의 이리듐 인수 완료가 위성 제조, 발사, 운영을 아우르는 수직 통합 사업 모델 확보로 평가받음.</p>
+        <p>■ ASTS는 FirstNet과의 위성-지상 네트워크 심리스 연동 완성으로 공공안전 통신 시장 진입 임박.</p>
+        <p>■ 19개 중 18개 상승하며 우주산업의 상업화 가속과 공공 인프라 용도 확대가 모두 긍정으로 작용.</p>
+        <p>■ 블록체인·5G 위성통신·군사용 콘스텔레이션 등 다층적 성장동력 부각.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 드론/UAM</div><div class="sector-badge up-b">+15.04%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=RCAT" target="_blank" class="ticker-link">RCAT</a></span><span class="stock-pct up fw8">+23.84%</span><span class="stock-desc">RCAT 레드 캣 홀딩스 - 국방부 드론 조달 기간 단축(연간→주간) 정책 직수혜</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ZENA" target="_blank" class="ticker-link">ZENA</a></span><span class="stock-pct up fw8">+12.80%</span><span class="stock-desc">ZENA 제나테크 - 2027 100억 캐나다달러 매출 목표 중 2,000만달러 계약 확보</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=AVAV" target="_blank" class="ticker-link">AVAV</a></span><span class="stock-pct up fw8">+8.47%</span><span class="stock-desc">AVAV 에어로바이런먼트 - 국방부 드론 빠른 조달 환경 직수혜</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ Pete Hegseth의 드론 발주 프로세스 혁신(수년→수주 단축)이 RCAT 등 소형 드론 업체들의 매출 가시화 경로 단축.</p>
+        <p>■ ZENA의 2,000만 달러 계약 체결도 2027 풀 이어 매출 목표 달성 신호 반영.</p>
+        <p>■ EVTL은 이탈리아 ITA항공과 전기·하이브리드 항공기 협력 협약으로 UAM 시장 진입 발판 마련.</p>
+        <p>■ 10개 모두 상승하며 군수 드론과 도시항공이동(UAM) 양 섹터 동시 성장 모멘텀 형성.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S19: 특징섹터 -->
+<div class="slide" data-label="자율·전기" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">자율주행 · 전기차/수소차</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 자율주행</div><div class="sector-badge up-b">+10.00%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=AEVA" target="_blank" class="ticker-link">AEVA</a></span><span class="stock-pct up fw8">+10.84%</span><span class="stock-desc">AEVA 아에바 테크놀로지스 - CES 2027 차량·방위·로봇용 4D LiDAR 솔루션 전시</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=OUST" target="_blank" class="ticker-link">OUST</a></span><span class="stock-pct up fw8">+9.97%</span><span class="stock-desc">OUST 아우스터 - 자율주행 센서 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=HSAI" target="_blank" class="ticker-link">HSAI</a></span><span class="stock-pct up fw8">+9.18%</span><span class="stock-desc">HSAI 헤사이 그룹 - 자율주행 센서 섹터 동반 강세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ AEVA의 4D LiDAR 고도화와 CES 전시 계획이 차세대 자율주행 센서 기술 경쟁 본격화 신호.</p>
+        <p>■ 자동차·방위·로봇공학 다층 활용도 강조로 센서 사업의 B2B 범위 확대 반영.</p>
+        <p>■ 9개 모두 상승하며 자율주행 차량 개발에 필수 불가결한 LiDAR·카메라·AI 센서 수요 확대 견조.</p>
+        <p>■ Level 4·5 자율주행 시스템 상용화 임박 국면에서 센서 공급사 가치 재평가.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 전기차/수소차</div><div class="sector-badge up-b">+4.56%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=LCID" target="_blank" class="ticker-link">LCID</a></span><span class="stock-pct up fw8">+7.94%</span><span class="stock-desc">루시드 그룹 - 프리미엄 전기차 사업 모멘텀 개별 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=TSLA" target="_blank" class="ticker-link">TSLA</a></span><span class="stock-pct up fw8">+3.43%</span><span class="stock-desc">테슬라 - 로보택시 사고 여파에도 주력 모델 판매 견조</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=XPEV" target="_blank" class="ticker-link">XPEV</a></span><span class="stock-pct up fw8">+2.32%</span><span class="stock-desc">샤오펑 - 중국 전기차 섹터 동반 강세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ TSLA의 텍사스 Round Rock 로보택시 사고로 단기 뉘앙스 조정 국면이나 사이버캡 프로젝트 진행 중단 없음.</p>
+        <p>■ RIVN은 $51,990 R2 모델 주문 개시로 대중 시장 진입 신호 반영.</p>
+        <p>■ LCID는 프리미엄 세그먼트에서 독자적 포지셔닝으로 개별 강세 형성.</p>
+        <p>■ 5개 모두 상승하며 전기차 시장의 가격대별 분화와 경쟁사 제품 차별화 전략이 각사 주가에 차등 반영.</p>
+        <p>■ 2027년 전기차 대중화 가속 국면 도입.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S20: 특징섹터 -->
+<div class="slide" data-label="자동·항공" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">자동차 · 항공/여행/카지노</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 자동차</div><div class="sector-badge up-b">+0.74%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=F" target="_blank" class="ticker-link">F</a></span><span class="stock-pct up fw8">+1.57%</span><span class="stock-desc">포드 모터 - 중국 자동차 미국 진출 차단 정책으로 국내 완성차 가치 상승</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=GM" target="_blank" class="ticker-link">GM</a></span><span class="stock-pct up fw8">+0.99%</span><span class="stock-desc">GM 제너럴 모터스 - 중국 자동차 미국 경쟁 배제로 현지 시장 보호</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=HMC" target="_blank" class="ticker-link">HMC</a></span><span class="stock-pct dn fw8">-0.33%</span><span class="stock-desc">혼다자동차 - 자동차 섹터 조정 국면</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ STLA의 공급업체 결제 연기와 생산 중단이 자동차 공급망 리스크 신호로 작용.</p>
+        <p>■ 반면 F·GM은 미국 정부의 중국 자동차 수입 제한 정책으로 국내 완성차 보호 효과 형성.</p>
+        <p>■ TSLA 로보택시 사고 여파가 전체 전기차 섹터에는 긍정으로 작용하나, STLA는 경영 정상화 시간 필요.</p>
+        <p>■ 5개 중 3개 상승으로 혼합된 업황 반영.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 항공/여행/카지노</div><div class="sector-badge up-b">+3.38%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MGM" target="_blank" class="ticker-link">MGM</a></span><span class="stock-pct up fw8">+4.73%</span><span class="stock-desc">MGM 리조트 인터내셔널 - 카지노·리조트 산업 연말 관광 수요 증가</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=LVS" target="_blank" class="ticker-link">LVS</a></span><span class="stock-pct up fw8">+3.59%</span><span class="stock-desc">LVS 라스베이거스 샌즈 - 카지노 호황 국면 진입</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=JBLU" target="_blank" class="ticker-link">JBLU</a></span><span class="stock-pct up fw8">+1.82%</span><span class="stock-desc">JBLU 제트블루 에어웨이스 - 포트 로더데일 휴가철 150편 이상 일일 운항</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ JBLU의 휴가철 역대 최대 배편 운영(포트 로더데일 150편+, 라가디아 확충)이 항공 수요 회복 신호.</p>
+        <p>■ 라스베이거스와 카지노 리조트 수요 호조로 MGM·LVS 리조트 부문 매출 성장 가시화.</p>
+        <p>■ BKNG·ABNB의 미미한 상승폭은 이미 높은 밸류에이션 반영했을 가능성.</p>
+        <p>■ 10개 중 8개 상승으로 연말연초 여행·관광 모멘텀이 경기 선행지표로 긍정 평가.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S21: 특징섹터 -->
+<div class="slide" data-label="양자·가상" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">양자컴퓨팅 · 가상화폐/비트코인</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 양자컴퓨팅</div><div class="sector-badge up-b">+24.56%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=HOLO" target="_blank" class="ticker-link">HOLO</a></span><span class="stock-pct up fw8">+39.08%</span><span class="stock-desc">마이크로클라우드 홀로그램 - 양자컴퓨팅 테마 급등</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ARQQ" target="_blank" class="ticker-link">ARQQ</a></span><span class="stock-pct up fw8">+20.76%</span><span class="stock-desc">아르킷 퀀텀 - 2026회계년 실적 발표로 양자 암호 기술 가치 재평가</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=INFQ" target="_blank" class="ticker-link">INFQ</a></span><span class="stock-pct up fw8">+13.84%</span><span class="stock-desc">INFQ 인플렉션 - 양자컴퓨팅 섹터 동반 강세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ GOOGL·IBM의 양자 기술 공개 뉴스와 ARQQ의 양자 암호 실적 발표가 차세대 컴퓨팅 패러다임 전환 신호로 작용.</p>
+        <p>■ 반도체 업계의 AI 칩 한계 도달 국면에서 양자 솔루션 수요 가시화 형태.</p>
+        <p>■ 14개 중 13개 상승으로 양자컴퓨팅을 2027년 신성장 동력으로 인식하는 기관 수요 확대.</p>
+        <p>■ 상용화까지 기술·규제 불확실성 상존으로 변동성 높음 주의.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 가상화폐/비트코인</div><div class="sector-badge up-b">+12.94%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CLSK" target="_blank" class="ticker-link">CLSK</a></span><span class="stock-pct up fw8">+13.79%</span><span class="stock-desc">클린스파크 - 텍사스 전력 승인 획득 및 3.72억 달러 비트코인 판매</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CIFR" target="_blank" class="ticker-link">CIFR</a></span><span class="stock-pct up fw8">+12.90%</span><span class="stock-desc">사이퍼 디지털 - 텍사스 ERCOT 데이터센터 전력 할당 확보</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=HOOD" target="_blank" class="ticker-link">HOOD</a></span><span class="stock-pct up fw8">+12.12%</span><span class="stock-desc">로빈후드 - 미 연방 은행 허가 신청으로 암호화폐 커스터디 사업 확대</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ CLSK·CIFR의 텍사스 전력 인프라 승인이 비트코인 채굴 대규모 투자 환경 조성.</p>
+        <p>■ HOOD의 연방 은행 허가 신청은 주류 금융권 진입 신호로 암호화폐 적법성 강화.</p>
+        <p>■ 15개 모두 상승하며 AI 데이터센터 전력 수요와 별도로 채굴용 전력 인프라 투자 붐 형성.</p>
+        <p>■ 에너지 비용 절감·전력 선도 지역 선호 패턴이 비트코인 채굴 경제성 개선으로 작용.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S22: 특징섹터 -->
+<div class="slide" data-label="제약·비만" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">제약/바이오 · 비만치료제</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 제약/바이오</div><div class="sector-badge up-b">+2.72%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MRNA" target="_blank" class="ticker-link">MRNA</a></span><span class="stock-pct up fw8">+9.61%</span><span class="stock-desc">모더나 - 모더나-머크 협력 항암 백신 INTerpath-005 임상 2상 확대 기준 충족</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MRK" target="_blank" class="ticker-link">MRK</a></span><span class="stock-pct up fw8">+2.70%</span><span class="stock-desc">머크 앤 코 - 근치적 절제 고위험 근육침윤 요로상피암 치료제 임상 확대</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=PFE" target="_blank" class="ticker-link">PFE</a></span><span class="stock-pct up fw8">+2.00%</span><span class="stock-desc">화이자 - 2월 2일 2026 연간 실적 발표 예정</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=LLY" target="_blank" class="ticker-link">LLY</a></span><span class="stock-pct dn fw8">-0.46%</span><span class="stock-desc">일라이 릴리 - 거대 제약 중 개별 조정</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=JNJ" target="_blank" class="ticker-link">JNJ</a></span><span class="stock-pct dn fw8">-0.23%</span><span class="stock-desc">존슨앤드존슨 - 1월 26일 4분기 실적 공시 예정으로 선 조정</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ MRNA-MRK 협력 항암 백신 임상이 2상 기준 충족하며 개인화 암 치료 시대 개막 신호.</p>
+        <p>■ MRNA의 고도화 mRNA 기술과 MRK의 임상 네트워크 결합이 차별적 가치 창출.</p>
+        <p>■ 16개 중 11개 상승으로 항암·백신 테마의 임상 진전이 섹터 성장 모멘텀 제공.</p>
+        <p>■ LLY·JNJ 다운은 높은 밸류에이션 조정 국면으로 판단.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 비만치료제</div><div class="sector-badge up-b">+13.87%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=WVE" target="_blank" class="ticker-link">WVE</a></span><span class="stock-pct up fw8">+16.10%</span><span class="stock-desc">WVE 웨이브 라이프 사이언시스 - 비만치료제 혁신 기술 개발 모멘텀</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=GUTS" target="_blank" class="ticker-link">GUTS</a></span><span class="stock-pct up fw8">+14.94%</span><span class="stock-desc">GUTS 프랙틸 헬스 - 체중감량제 사업 확대</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ALT" target="_blank" class="ticker-link">ALT</a></span><span class="stock-pct up fw8">+10.57%</span><span class="stock-desc">ALT 알티뮨 - 비만 치료제 테마 동반 강세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 8개 모두 상승하며 GLP-1 유사 약물 외 차세대 비만 치료 기술 개발 사이클 본격화.</p>
+        <p>■ WVE·GUTS·ALT의 혁신 기술 파이프라인 가치 재평가로 소형 바이오테크 강세 형성.</p>
+        <p>■ NVO의 오젬픽·위고비 판매 호조에 따른 시장 확대가 후발주자 수혜 구도.</p>
+        <p>■ 임상 성공률과 약물 안전성 개선이 경쟁 초점으로 부상.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S23: 특징섹터 -->
+<div class="slide" data-label="은행·중국" data-sector-dir="mixed">
+  <div class="slide-fill">
+    <div class="stag purple">특징섹터</div>
+    <div class="stitle">은행 · 중국기업</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 은행</div><div class="sector-badge up-b">+3.33%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MS" target="_blank" class="ticker-link">MS</a></span><span class="stock-pct up fw8">+3.99%</span><span class="stock-desc">모간스탠리 - Ramp 금융기술 회사 추가 투자로 디지털 금융 포트폴리오 강화</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=JPM" target="_blank" class="ticker-link">JPM</a></span><span class="stock-pct up fw8">+3.04%</span><span class="stock-desc">JPM 제이피모간체이스 - JPMorgan U.S. Analyst ETF(JUSE) 나스닥 신규 상장</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=BAC" target="_blank" class="ticker-link">BAC</a></span><span class="stock-pct up fw8">+2.97%</span><span class="stock-desc">BAC 뱅크오브아메리카 - 우선주 배당금 연속 선언으로 배당 안정성 강조</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ MS의 금융기술 스타트업 Ramp 추가 투자가 은행권 AI·핀테크 활용 확대 신호.</p>
+        <p>■ JPM의 자체 애널리스트 ETF 출시는 자산관리 고도화 전략 반영.</p>
+        <p>■ 14개 모두 상승하며 금융권의 기술 혁신과 고객 서비스 고도화가 성장 모멘텀 제공.</p>
+        <p>■ AI 거래 자동화와 블록체인 결제 시스템 도입이 중장기 수익성 개선 경로 형성.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 중국기업</div><div class="sector-badge dn-b">-0.07%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=BABA" target="_blank" class="ticker-link">BABA</a></span><span class="stock-pct up fw8">+0.80%</span><span class="stock-desc">알리바바 그룹 - 미국 Nvidia 칩 수출 제한에 따른 미국 데이터센터 투자 확대</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=NTES" target="_blank" class="ticker-link">NTES</a></span><span class="stock-pct dn fw8">-0.93%</span><span class="stock-desc">넷이즈 - 중국 기업 섹터 조정 국면</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ BABA의 미국 데이터센터 투자 확대는 미국 정부의 Nvidia GPU 중국 수출 제한 정책에 대한 우회 전략 반영.</p>
+        <p>■ 중국 대형 테크 기업들의 미국 로컬 AI 인프라 투자 가속화로 미국 클라우드 경제에 긍정적 기여.</p>
+        <p>■ 5개 중 3개 상승으로 혼합된 중국 경기 전망 반영.</p>
+        <p>■ 미·중 기술 갈등 완화 여부가 향후 섹터 방향성 결정 요소.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S24: 특징섹터 -->
+<div class="slide" data-label="로봇·통신" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">로봇/스마트팩토리 · 통신장비</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 로봇/스마트팩토리</div><div class="sector-badge up-b">+10.88%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=EMR" target="_blank" class="ticker-link">EMR</a></span><span class="stock-pct up fw8">+1.52%</span><span class="stock-desc">에머슨 일렉트릭 - SOCAR와 전략적 협력 확대로 상류·중류·정제 부문 고도화된 프로세스 자동화·제어 시스템 구축</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ROK" target="_blank" class="ticker-link">ROK</a></span><span class="stock-pct up fw8">+2.47%</span><span class="stock-desc">로크웰 오토메이션 - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=SYM" target="_blank" class="ticker-link">SYM</a></span><span class="stock-pct up fw8">+4.17%</span><span class="stock-desc">심보틱 - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=SERV" target="_blank" class="ticker-link">SERV</a></span><span class="stock-pct up fw8">+22.03%</span><span class="stock-desc">서브 로보틱스 - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=RR" target="_blank" class="ticker-link">RR</a></span><span class="stock-pct up fw8">+19.88%</span><span class="stock-desc">리치테크 로보틱스 - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ARBE" target="_blank" class="ticker-link">ARBE</a></span><span class="stock-pct up fw8">+15.24%</span><span class="stock-desc">아브 로보틱스 - 개별 재료 없이 섹터 동반 강세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 에머슨 일렉트릭의 SOCAR 협력 확대 발표로 에너지 전환 가속화 속 산업 설비 현대화 수요 증가 신호 발신.</p>
+        <p>■ Fed 금리 완화 전망(Larry Kudlow 발언)에 따른 경기 회복 기대감과 겹쳐 로봇·자동화 투자 심화.</p>
+        <p>■ 로크웰·심보틱 등 시장 선도주는 물론 중소 로봇 솔루션 기업들까지 광범위한 매수세 집중.</p>
+        <p>■ 에너지 산업의 디지털화·자동화 고도화 흐름 본격화 반영.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 통신장비</div><div class="sector-badge up-b">+7.85%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=FFIV" target="_blank" class="ticker-link">FFIV</a></span><span class="stock-pct up fw8">+1.12%</span><span class="stock-desc">F5 - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=SBAC" target="_blank" class="ticker-link">SBAC</a></span><span class="stock-pct up fw8">-0.02%</span><span class="stock-desc">SBA 커뮤니케이션스 - 개별 재료 없이 지수 동조</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ASTS" target="_blank" class="ticker-link">ASTS</a></span><span class="stock-pct up fw8">+12.77%</span><span class="stock-desc">AST 스페이스모바일 - FirstNet과의 음성·데이터 핸드오프 통합으로 미변조 스마트폰에서 위성·지상 네트워크 간 끊김 없는 연결 실현</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ASNS" target="_blank" class="ticker-link">ASNS</a></span><span class="stock-pct up fw8">+16.90%</span><span class="stock-desc">ASNS - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=EXTR" target="_blank" class="ticker-link">EXTR</a></span><span class="stock-pct up fw8">+8.71%</span><span class="stock-desc">익스트림 네트웍스 - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=SHEN" target="_blank" class="ticker-link">SHEN</a></span><span class="stock-pct up fw8">+7.60%</span><span class="stock-desc">셰넌도어 텔레커뮤니케이션스 - 개별 재료 없이 섹터 동반 강세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ AST 스페이스모바일이 AT&T FirstNet(연방 공공안전 네트워크)과의 기술 통합 완성으로 공공안전 통신 혁신 단계 진입.</p>
+        <p>■ 연방 주요 통신 인프라 고도화 프로젝트 진전이 섹터 전반 성장성 재평가 계기 제공.</p>
+        <p>■ 기간통신 인프라 업체들도 함께 상승하며 위성-지상 네트워크 통합 흐름에서 수급 개선 신호 형성.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S25: 특징섹터 -->
+<div class="slide" data-label="광산·자산" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">광산 · 자산운용/컨설팅</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 광산</div><div class="sector-badge up-b">+3.66%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=BHP" target="_blank" class="ticker-link">BHP</a></span><span class="stock-pct up fw8">+4.04%</span><span class="stock-desc">BHP 그룹 ADR - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=RIO" target="_blank" class="ticker-link">RIO</a></span><span class="stock-pct up fw8">+2.76%</span><span class="stock-desc">리오 틴토 ADR - UBS 긍정 평가 획득 및 구리 성장 사례 부각, 인도 마한 제련소 합작(힌달코와의 JV) 추진</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=FCX" target="_blank" class="ticker-link">FCX</a></span><span class="stock-pct up fw8">+4.95%</span><span class="stock-desc">프리포트 맥모란 - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=TECK" target="_blank" class="ticker-link">TECK</a></span><span class="stock-pct up fw8">+3.82%</span><span class="stock-desc">텍 리소스 - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=VALE" target="_blank" class="ticker-link">VALE</a></span><span class="stock-pct up fw8">+2.75%</span><span class="stock-desc">발레 ADR - 개별 재료 없이 섹터 동반 강세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 리오 틴토의 UBS 추천 획득으로 구리 중심 전략의 성장성 재평가.</p>
+        <p>■ 인도 제련소 협력 추진으로 구리·알루미늄 공급망 현지화 진행 신호 전달.</p>
+        <p>■ EV·재생에너지 인프라 구축에 필수 광물 수요 지속 강세 형성.</p>
+        <p>■ FCX·TECK 등 베이스메탈 광산업체도 함께 상승하며 에너지 전환 광물 수급 개선 흐름 확인.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 자산운용/컨설팅</div><div class="sector-badge up-b">+1.87%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=BRK-B" target="_blank" class="ticker-link">BRK-B</a></span><span class="stock-pct up fw8">+1.51%</span><span class="stock-desc">버크셔 해서웨이 B주 - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=BLK" target="_blank" class="ticker-link">BLK</a></span><span class="stock-pct up fw8">+0.96%</span><span class="stock-desc">블랙록 - 코인베이스 플랫폼을 통한 비트코인 ETF 블록체인 토큰화로 암호자산 기관화 신호 강화</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=SPGI" target="_blank" class="ticker-link">SPGI</a></span><span class="stock-pct up fw8">+1.29%</span><span class="stock-desc">S&P 글로벌 - SS&C 지수 편입으로 중형주 운용 확대 기대</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=APO" target="_blank" class="ticker-link">APO</a></span><span class="stock-pct up fw8">+6.57%</span><span class="stock-desc">아폴로 글로벌 매니지먼트 - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=KKR" target="_blank" class="ticker-link">KKR</a></span><span class="stock-pct up fw8">+4.04%</span><span class="stock-desc">KKR & Co - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ACN" target="_blank" class="ticker-link">ACN</a></span><span class="stock-pct dn fw8">-3.13%</span><span class="stock-desc">액센추어 - Q1 FY2027 실적 양호했으나 연간 수익 성장률 가이던스 3-6% 보수 유지로 조정</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 블랙록이 코인베이스와의 협력으로 비트코인 ETF 블록체인 토큰화 실현, 암호자산 기관화 신호 강화.</p>
+        <p>■ 액센추어는 Q1 실적 양호했으나 FY2027 가이던스 보수 유지로 개별 조정.</p>
+        <p>■ 블랙록·아폴로·KKR 등 메이저 자산운용사는 기관 자금 유입 가속화로 긍정 평가 지속.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S26: 특징섹터 -->
+<div class="slide" data-label="운송·게임" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">운송/물류 · 게임</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 운송/물류</div><div class="sector-badge up-b">+1.81%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=UNP" target="_blank" class="ticker-link">UNP</a></span><span class="stock-pct up fw8">+1.10%</span><span class="stock-desc">유니온 퍼시픽 - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=UPS" target="_blank" class="ticker-link">UPS</a></span><span class="stock-pct up fw8">+1.37%</span><span class="stock-desc">UPS - 보잉 777 화물기 20대 추가 도입(777 Freighter 8대, 777-8F 12대)으로 의약품·부품·기술 제품 운송 역량 대폭 확충</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CSX" target="_blank" class="ticker-link">CSX</a></span><span class="stock-pct up fw8">+0.81%</span><span class="stock-desc">CSX - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ODFL" target="_blank" class="ticker-link">ODFL</a></span><span class="stock-pct up fw8">+3.24%</span><span class="stock-desc">올드 도미니언 프라이트 라인 - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=FDX" target="_blank" class="ticker-link">FDX</a></span><span class="stock-pct up fw8">+2.55%</span><span class="stock-desc">페덱스 - 베트남항공과의 항공화물 협력(아틀라스 에어 협력) 강화로 아시아-태평양 운송 네트워크 고도화</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ UPS의 보잉 777 화물기 20대 도입 계획 발표로 글로벌 항공물류 역량 대폭 확충 신호 전달.</p>
+        <p>■ 페덱스도 베트남항공과의 항공화물 협력 강화로 역내 운송 인프라 고도화.</p>
+        <p>■ 국제 무역 정상화와 고부가 제품 운송 수요 증가에 따른 물류사 설비 투자 활발화 반영.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 게임</div><div class="sector-badge up-b">+1.88%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MSFT" target="_blank" class="ticker-link">MSFT</a></span><span class="stock-pct up fw8">+4.00%</span><span class="stock-desc">마이크로소프트 - Ingext AI SOC(AI 기반 보안운영센터) 출시로 Microsoft 365 클라우드 보안 감지·대응 자동화 강화</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=SONY" target="_blank" class="ticker-link">SONY</a></span><span class="stock-pct up fw8">+1.54%</span><span class="stock-desc">소니 그룹 ADR - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=RBLX" target="_blank" class="ticker-link">RBLX</a></span><span class="stock-pct up fw8">+2.91%</span><span class="stock-desc">로블록스 - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=TTWO" target="_blank" class="ticker-link">TTWO</a></span><span class="stock-pct up fw8">+1.94%</span><span class="stock-desc">테이크-투 인터랙티브 소프트웨어 - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=GME" target="_blank" class="ticker-link">GME</a></span><span class="stock-pct up fw8">+1.82%</span><span class="stock-desc">게임스탑 - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=NTES" target="_blank" class="ticker-link">NTES</a></span><span class="stock-pct dn fw8">-0.93%</span><span class="stock-desc">넷이즈 ADR - 개별 재료 없이 개별 조정</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 마이크로소프트가 Ingext AI SOC 출시로 엔터프라이즈 클라우드 환경 보안 운영 자동화 강화.</p>
+        <p>■ 보안 운영 고도화는 클라우드 마이그레이션 가속화에 따른 필수 투자 항목 작용.</p>
+        <p>■ 소니·로블록스·테이크-투 등 플랫폼 기업들도 함께 상승하며 클라우드 기반 게임 생태계 성장성 재평가.</p>
+        <p>■ MSFT의 선도적 움직임에 따른 엔터프라이즈 클라우드 플랫폼 가치 확대 신호 형성.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S27: 특징섹터 -->
+<div class="slide" data-label="결제·철강" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">결제/카드 · 철강</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 결제/카드</div><div class="sector-badge up-b">+1.81%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=V" target="_blank" class="ticker-link">V</a></span><span class="stock-pct up fw8">+1.12%</span><span class="stock-desc">비자 - GIDX와 협력해 원격의료 결제·리스크 관리 도구 개발으로 헬스케어 디지털화 선점</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MA" target="_blank" class="ticker-link">MA</a></span><span class="stock-pct up fw8">+0.49%</span><span class="stock-desc">마스터카드 - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=AFRM" target="_blank" class="ticker-link">AFRM</a></span><span class="stock-pct up fw8">+3.55%</span><span class="stock-desc">어펌 홀딩스 - 개별 재료 없이 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=COF" target="_blank" class="ticker-link">COF</a></span><span class="stock-pct up fw8">+3.52%</span><span class="stock-desc">캐피털 원 파이낸셜 - Q4 2026 실적 발표 임박에 따른 수익 기대감 반영</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=AXP" target="_blank" class="ticker-link">AXP</a></span><span class="stock-pct up fw8">+3.13%</span><span class="stock-desc">아메리칸 익스프레스 - 머캔틸과 협력해 미시간 주(State Bar) 법조인 대상 소규모기업 카드 출시로 중소 고객층 확대</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=SHOP" target="_blank" class="ticker-link">SHOP</a></span><span class="stock-pct dn fw8">-0.97%</span><span class="stock-desc">쇼피파이 - ARK Invest의 대형기술주 포트폴리오 조정(NVDA·AMZN·META·PLTR 동시 감축)에 따른 개별 조정</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 비자가 GIDX와의 원격의료 협력으로 헬스케어 산업 맞춤형 결제 솔루션 선점.</p>
+        <p>■ 아메리칸 익스프레스는 소규모·전문 서비스 대상 사업자 카드 출시로 중소 고객층 확대.</p>
+        <p>■ 캐피털 원은 Q4 실적 발표 임박에 따른 수익 기대감 작용.</p>
+        <p>■ 비자·마스터카드·아멕스 등 메이저 결제 플랫폼이 산업별 맞춤형 솔루션 확대로 가치사슬 확대 신호 형성.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 철강</div><div class="sector-badge up-b">+4.38%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=NUE" target="_blank" class="ticker-link">NUE</a></span><span class="stock-pct up fw8">+4.13%</span><span class="stock-desc">뉴코 - 4분기 주당순이익 가이던스 $6.70~$6.80 발표 (3분기 $5.80 대비 상향)</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=RS" target="_blank" class="ticker-link">RS</a></span><span class="stock-pct up fw8">+1.30%</span><span class="stock-desc">릴라이언스 - 베네수엘라 유전개발사업 참여로 에너지 사업 확대</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=EAF" target="_blank" class="ticker-link">EAF</a></span><span class="stock-pct up fw8">+18.47%</span><span class="stock-desc">그래프테크 인터내셜 - 개별 재료 없이 철강 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CMC" target="_blank" class="ticker-link">CMC</a></span><span class="stock-pct up fw8">+2.40%</span><span class="stock-desc">커머셜 메탈스 - 개별 재료 없이 철강 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CLF" target="_blank" class="ticker-link">CLF</a></span><span class="stock-pct up fw8">+2.05%</span><span class="stock-desc">클리블랜드-클리프스 - 인사이더 대량 매수와 골드만삭스 긍정평가로 저평가 대장주 재평가</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=STLD" target="_blank" class="ticker-link">STLD</a></span><span class="stock-pct dn fw8">-2.09%</span><span class="stock-desc">스틸 다이내믹스 - 개별 재료 없이 지수 흐름에 연동</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 4분기 실적 상향 가이던스가 핵심 상승 동력으로 작용했습니다.</p>
+        <p>■ 뉴코와 스틸 다이내믹스의 순차 분기대비 순이익 성장 신호 전달로 경기 회복 모멘텀 형성.</p>
+        <p>■ 클리블랜드-클리프스는 인사이더의 집중 매수와 골드만삭스 긍정평가로 저평가 대장주에 대한 기관의 신뢰 회복 반영.</p>
+        <p>■ EAF의 급등은 철강 섹터 전반의 강세 흐름에 광범위한 동반 매수세 유입.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S28: 특징섹터 -->
+<div class="slide" data-label="구리·석유" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">구리 · 석유화학</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 구리</div><div class="sector-badge up-b">+5.80%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=SCCO" target="_blank" class="ticker-link">SCCO</a></span><span class="stock-pct up fw8">+4.07%</span><span class="stock-desc">서던 코퍼 - 개별 재료 없이 구리 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=HBM" target="_blank" class="ticker-link">HBM</a></span><span class="stock-pct up fw8">+6.50%</span><span class="stock-desc">허드베이 미네랄스 - 개별 재료 없이 구리 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ERO" target="_blank" class="ticker-link">ERO</a></span><span class="stock-pct up fw8">+6.83%</span><span class="stock-desc">에로 코퍼 - 개별 재료 없이 구리 섹터 동반 강세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 구리는 경기 선행 지표로서 인프라 투자와 AI 데이터센터 건설 등 기초 소비 회복 전망에 따른 수요 증가 신호 작용했습니다.</p>
+        <p>■ 광산 공급 제약과 겹치며 가격 상승세 가팩.</p>
+        <p>■ 세 종목 모두 광범위한 매수세 유입으로 동반 강세 형성했습니다.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 석유화학</div><div class="sector-badge up-b">+5.15%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=LYB" target="_blank" class="ticker-link">LYB</a></span><span class="stock-pct up fw8">+3.61%</span><span class="stock-desc">라이온델바젤 인더스트리스 - 개별 재료 없이 석유화학 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=WLK" target="_blank" class="ticker-link">WLK</a></span><span class="stock-pct up fw8">+2.10%</span><span class="stock-desc">웨스트레이크 - 개별 재료 없이 석유화학 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CE" target="_blank" class="ticker-link">CE</a></span><span class="stock-pct up fw8">+8.09%</span><span class="stock-desc">셀라니즈 코퍼레이션 - 개별 재료 없이 석유화학 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=HUN" target="_blank" class="ticker-link">HUN</a></span><span class="stock-pct up fw8">+6.79%</span><span class="stock-desc">헌츠맨 - 개별 재료 없이 석유화학 섹터 동반 강세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 유가 상승과 나프타 등 기초 화학 원료의 가격 강세가 직접 수익성 개선으로 작용했습니다.</p>
+        <p>■ AI 데이터센터와 반도체 제조 설비 투자 확대에 따른 화학 소재 수요 증가 전망도 긍정 요인 형성.</p>
+        <p>■ 전 종목의 동반 강세는 경기 회복과 에너지 가격 상승에 대한 광범위한 매수세 유입.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S29: 특징섹터 -->
+<div class="slide" data-label="모기·신용" data-sector-dir="mixed">
+  <div class="slide-fill">
+    <div class="stag purple">특징섹터</div>
+    <div class="stitle">모기지 리츠(REITs) · 신용평가사</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">💻 모기지 리츠(REITs)</div><div class="sector-badge up-b">+13.52%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=NLY" target="_blank" class="ticker-link">NLY</a></span><span class="stock-pct up fw8">+2.41%</span><span class="stock-desc">애널리 캐피탈 매니지먼트 - 개별 재료 없이 모기지 리츠 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=AGNC" target="_blank" class="ticker-link">AGNC</a></span><span class="stock-pct up fw8">+2.75%</span><span class="stock-desc">AGNC 인베스트먼트 - 개별 재료 없이 모기지 리츠 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=RITM" target="_blank" class="ticker-link">RITM</a></span><span class="stock-pct up fw8">+3.60%</span><span class="stock-desc">리듬 캐피탈 - 개별 재료 없이 모기지 리츠 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=RC" target="_blank" class="ticker-link">RC</a></span><span class="stock-pct up fw8">+32.58%</span><span class="stock-desc">레디 캐피탈 - 개별 재료 없이 모기지 리츠 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ABR" target="_blank" class="ticker-link">ABR</a></span><span class="stock-pct up fw8">+28.05%</span><span class="stock-desc">아버 리얼티 트러스트 - 개별 재료 없이 모기지 리츠 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MITT" target="_blank" class="ticker-link">MITT</a></span><span class="stock-pct up fw8">+11.70%</span><span class="stock-desc">TPG 모기지 인베스트먼트 - 체리힐 모기지와의 합병 주주승인 획득으로 M&A 성공 신호 전달</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ TPG와 체리힐의 합병 주주승인 획득으로 모기지 리츠 재편에 대한 긍정 신호 확산했습니다.</p>
+        <p>■ 금리 선행 완화 기대감과 모기지 시장 정상화 전망이 광범위한 매수세 유입 작용.</p>
+        <p>■ RC와 ABR의 급등은 저평가 리츠에 대한 재평가 수요와 섹터 전반의 강력한 상승 모멘텀 반영.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 신용평가사</div><div class="sector-badge dn-b">-0.20%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MCO" target="_blank" class="ticker-link">MCO</a></span><span class="stock-pct up fw8">+0.39%</span><span class="stock-desc">무디스 - 인도의 국제금융센터(GIFT City)에 무디스 레이팅 사무소 개설로 인도 사업 확대 신호</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=TRU" target="_blank" class="ticker-link">TRU</a></span><span class="stock-pct up fw8">+0.41%</span><span class="stock-desc">트랜스유니온 - 개별 재료 없이 지수 흐름에 연동</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=VRSK" target="_blank" class="ticker-link">VRSK</a></span><span class="stock-pct dn fw8">-0.96%</span><span class="stock-desc">베리스크 애널리틱스 - 개별 재료 없이 지수 흐름에 연동</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=EFX" target="_blank" class="ticker-link">EFX</a></span><span class="stock-pct dn fw8">-0.63%</span><span class="stock-desc">에퀴팩스 - 개별 재료 없이 지수 흐름에 연동</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 무디스의 인도 사무소 개설은 신흥국 시장 확대 신호로 작용했으나 절대 수익 기여도는 미미.</p>
+        <p>■ 베리스크와 에퀴팩스는 개별 재료 부재 속 지수 연동 반영.</p>
+        <p>■ 신용평가 수요와 금융시장 안정성에 대한 추가 모멘텀 부족으로 약세 평가 작용.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S30: 특징섹터 -->
+<div class="slide" data-label="제지·주류" data-sector-dir="mixed">
+  <div class="slide-fill">
+    <div class="stag purple">특징섹터</div>
+    <div class="stitle">제지/포장재 · 주류(맥주 등)</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 제지/포장재</div><div class="sector-badge dn-b">-0.17%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=SW" target="_blank" class="ticker-link">SW</a></span><span class="stock-pct up fw8">+0.32%</span><span class="stock-desc">스머핏 웨스트락 - 고가 회수 종이 가격 속 재활용 섬유 활용도 강화</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=IP" target="_blank" class="ticker-link">IP</a></span><span class="stock-pct up fw8">+0.65%</span><span class="stock-desc">인터내셔널 페이퍼 - 개별 재료 없이 지수 흐름에 연동</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=PKG" target="_blank" class="ticker-link">PKG</a></span><span class="stock-pct dn fw8">-0.64%</span><span class="stock-desc">패키징 코퍼레이션 오브 아메리카 - 4분기 실적 설명회 소집으로 차익 실현 기회 반영</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=SON" target="_blank" class="ticker-link">SON</a></span><span class="stock-pct dn fw8">-0.98%</span><span class="stock-desc">소노코 프로덕트 - 개별 재료 없이 지수 흐름에 연동</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=GPK" target="_blank" class="ticker-link">GPK</a></span><span class="stock-pct dn fw8">-0.20%</span><span class="stock-desc">그래픽 패키징 홀딩 - 개별 재료 없이 지수 흐름에 연동</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 스머핏 웨스트락의 고가 회수 종이 활용도 강화 전략이 긍정 신호로 작용했으나 절대 가격 상승폭 한정.</p>
+        <p>■ 패키징 코퍼레이션의 4분기 실적 설명회 공지는 하락장에서의 차익 실현 기회로 평가 작용.</p>
+        <p>■ 택배 수요 약화와 원가 압박 속 포장재 업계의 수익성 개선 모멘텀 부족.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 주류(맥주 등)</div><div class="sector-badge up-b">+0.05%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ABEV" target="_blank" class="ticker-link">ABEV</a></span><span class="stock-pct up fw8">+0.76%</span><span class="stock-desc">암베브 ADR - 개별 재료 없이 지수 흐름에 연동</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=FMX" target="_blank" class="ticker-link">FMX</a></span><span class="stock-pct up fw8">+0.30%</span><span class="stock-desc">포멘토 에코노미코 멕시카노 ADR - 개별 재료 없이 지수 흐름에 연동</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=TAP" target="_blank" class="ticker-link">TAP</a></span><span class="stock-pct up fw8">+1.62%</span><span class="stock-desc">몰슨 쿠어스 베버리지 - 개별 재료 없이 주류 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=SAM" target="_blank" class="ticker-link">SAM</a></span><span class="stock-pct dn fw8">-0.41%</span><span class="stock-desc">보스턴 비어 - 개별 재료 없이 지수 흐름에 연동</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CCU" target="_blank" class="ticker-link">CCU</a></span><span class="stock-pct dn fw8">-0.41%</span><span class="stock-desc">세르베세리아스 우니다스 ADR - 개별 재료 없이 지수 흐름에 연동</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=STZ" target="_blank" class="ticker-link">STZ</a></span><span class="stock-pct dn fw8">-1.58%</span><span class="stock-desc">컨스텔레이션 브랜즈 - 개별 재료 없이 지수 흐름에 연동</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ TAP의 소폭 강세는 대중 선호 주류의 수요 회복 신호 반영하나 절대 모멘텀 한정.</p>
+        <p>■ 컨스텔레이션 브랜즈의 하락은 고가 프리미엄 음료 시장의 약세 의미.</p>
+        <p>■ 명확한 개별 재료 부재 속 대형 소비재 섹터의 보합 흐름 형성.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S31: 특징섹터 -->
+<div class="slide" data-label="소매·모터" data-sector-dir="mixed">
+  <div class="slide-fill">
+    <div class="stag purple">특징섹터</div>
+    <div class="stitle">소매유통(대형마트/할인점 등) · 모터사이클</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 소매유통(대형마트/할인점 등)</div><div class="sector-badge dn-b">-0.07%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ROST" target="_blank" class="ticker-link">ROST</a></span><span class="stock-pct up fw8">+0.11%</span><span class="stock-desc">로스 스토어스 - 개별 재료 없이 지수 흐름에 연동</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=KR" target="_blank" class="ticker-link">KR</a></span><span class="stock-pct up fw8">+0.04%</span><span class="stock-desc">크로거 - 2026년 약 20억달러 신규·기존점포 투자 및 6,800개 신규 일자리 창출 발표</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=OLLI" target="_blank" class="ticker-link">OLLI</a></span><span class="stock-pct up fw8">+1.89%</span><span class="stock-desc">올리스 바겐 아울렛 홀딩스 - 개별 재료 없이 지수 흐름에 연동</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=DG" target="_blank" class="ticker-link">DG</a></span><span class="stock-pct up fw8">+2.31%</span><span class="stock-desc">달러 제너럴 - 신임 CEO 체제 전환 및 시티 등급 상향(Buy) 신호 전달</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=URBN" target="_blank" class="ticker-link">URBN</a></span><span class="stock-pct dn fw8">-2.82%</span><span class="stock-desc">어반 아웃피터스 - 개별 재료 없이 지수 흐름에 연동</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=BJ" target="_blank" class="ticker-link">BJ</a></span><span class="stock-pct dn fw8">-1.94%</span><span class="stock-desc">BJ's 홀세일 클럽 홀딩스 - 개별 재료 없이 지수 흐름에 연동</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 크로거의 2026년 투자 계획 발표와 대규모 일자리 창출 소식은 경기 회복 신호 작용.</p>
+        <p>■ 달러 제너럴은 신임 CEO 체제와 애널리스트 긍정평가로 2027년 구조 조정 기대감 반영.</p>
+        <p>■ 디스카운트 채널의 선별적 강세 가운데 프리미엄 의류 소매는 약세 지속으로 소비 양극화 심화.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 모터사이클</div><div class="sector-badge up-b">+21.60%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=DOO" target="_blank" class="ticker-link">DOO</a></span><span class="stock-pct up fw8">+0.90%</span><span class="stock-desc">BRP - 개별 재료 없이 모터사이클 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=HOG" target="_blank" class="ticker-link">HOG</a></span><span class="stock-pct up fw8">+3.33%</span><span class="stock-desc">할리-데이비슨 - 개별 재료 없이 모터사이클 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=LVWR" target="_blank" class="ticker-link">LVWR</a></span><span class="stock-pct up fw8">+84.93%</span><span class="stock-desc">AEA-브릿지스 임팩트 - 개별 재료 없이 모터사이클 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=EMPD" target="_blank" class="ticker-link">EMPD</a></span><span class="stock-pct dn fw8">-2.76%</span><span class="stock-desc">엠페리 디지털 - 개별 재료 없이 시장 하락 반영</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ LVWR의 극단적 상승(+84.93%)이 전체 섹터 평균을 크게 견인하면서 모터사이클 섹터가 +17.28%의 강한 상승폭을 기록했음.</p>
+        <p>■ 나머지 종목들(DOO, HOG)의 소폭 상승과 NIU의 보합, EMPD의 약세에도 불구하고 한 종목의 급등이 섹터 성과를 주도하는 구조.</p>
+        <p>■ 개별 재료가 명확하지 않아 광범위한 시장 반등 흐름에 따른 수급 쏠림 현상으로 판단됨.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S32: 특징섹터 -->
+<div class="slide" data-label="네오·2차" data-sector-dir="up">
+  <div class="slide-fill">
+    <div class="stag green">특징섹터</div>
+    <div class="stitle">네오클라우드(Neo-Cloud) · 2차전지(전고체)</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">☁️ 네오클라우드(Neo-Cloud)</div><div class="sector-badge up-b">+8.09%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=NBIS" target="_blank" class="ticker-link">NBIS</a></span><span class="stock-pct up fw8">+9.57%</span><span class="stock-desc">네비우스 그룹 - Baird 하향 조정에도 불구하고 자금 유입</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CRWV" target="_blank" class="ticker-link">CRWV</a></span><span class="stock-pct up fw8">+9.44%</span><span class="stock-desc">코어위브 - 개별 재료 없이 네오클라우드 섹터 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=APLD" target="_blank" class="ticker-link">APLD</a></span><span class="stock-pct up fw8">+5.27%</span><span class="stock-desc">어플라이드 디지털 - 개별 재료 없이 네오클라우드 섹터 동반 강세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ Baird의 목표주가 45% 하락 하향에도 NBIS는 오히려 +9.57% 상승하며 뉴스 심화에 대한 시장의 반발 매수 흐름 형성.</p>
+        <p>■ 네오클라우드 섹터 전반이 3개 종목 전수 상승으로 일관되면서 AI 데이터센터 인프라 수요 확대에 따른 근본적 수급 개선 신호로 작용.</p>
+        <p>■ 개별 액션이나 목표주가 조정의 단기 충격을 넘어 장기 수요 확대 전망이 우위에 있음을 시사.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 2차전지(전고체)</div><div class="sector-badge up-b">+7.78%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=QS" target="_blank" class="ticker-link">QS</a></span><span class="stock-pct up fw8">+3.10%</span><span class="stock-desc">퀀텀스케이프 - 광범위한 기술주 반등에 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ENVX" target="_blank" class="ticker-link">ENVX</a></span><span class="stock-pct up fw8">+9.91%</span><span class="stock-desc">이노빅스 - 광범위한 기술주 반등 및 2차전지 수급 개선</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=SES" target="_blank" class="ticker-link">SES</a></span><span class="stock-pct up fw8">+18.61%</span><span class="stock-desc">SES AI - 광범위한 기술주 반등에 동반 강세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=SLDP" target="_blank" class="ticker-link">SLDP</a></span><span class="stock-pct dn fw8">-0.72%</span><span class="stock-desc">솔리드 파워 - 개별 재료 없이 미약한 약세 흐름 반영</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MVST" target="_blank" class="ticker-link">MVST</a></span><span class="stock-pct dn fw8">+8.02%</span><span class="stock-desc">마이크로배스트 홀딩스 - 개별 재료 없이 2차전지 섹터 동반 강세</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ "주가가 수주간 급락한 후 반등", "다우지수 1,000포인트 상승·나스닥 4% 급등"이라는 광범위한 기술주 반등 뉴스 배경 아래 2차전지도 5개 종목 중 4개가 상승하며 강한 쏠림 형성.</p>
+        <p>■ SES의 극단적 상승(+18.61%)이 섹터 평균 견인력이 강하며, ENVX와 MVST의 양호한 상승률도 AI 반도체 붐 연장선상에서 배터리 고성능화 수요 확대가 반영된 움직임.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S33: 특징섹터 -->
+<div class="slide" data-label="유리·대체" data-sector-dir="mixed">
+  <div class="slide-fill">
+    <div class="stag purple">특징섹터</div>
+    <div class="stitle">유리 기판 · 대체육·배양육</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 유리 기판</div><div class="sector-badge up-b">+6.50%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=HBM" target="_blank" class="ticker-link">HBM</a></span><span class="stock-pct up fw8">+6.50%</span><span class="stock-desc">허드베이 미네랄스 - 개별 재료 없이 HBM 반도체 용도 수급 강화</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 1개 종목(HBM)으로 구성된 소규모 테마 섹터로서 HBM의 +6.50% 단독 상승이 곧 섹터 성과임.</p>
+        <p>■ 고급 반도체 기판 수요 확대 사이클에 따른 소폭 상승이지만 개별 재료는 명확하지 않아 광범위한 기술주 반등 및 반도체 주기 회복 신호의 일환으로 해석됨.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 대체육·배양육</div><div class="sector-badge dn-b">-1.53%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ADM" target="_blank" class="ticker-link">ADM</a></span><span class="stock-pct up fw8">+1.46%</span><span class="stock-desc">아처 대니얼스 미들랜드 - 개별 재료 없이 대체육·배양육 섹터 약세 속 견조세 유지</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=TSN" target="_blank" class="ticker-link">TSN</a></span><span class="stock-pct dn fw8">-1.59%</span><span class="stock-desc">타이슨 푸드 - 신규 임원진 임명(Chief Brand Officer·Chief Creative AI Officer) 발표에도 주가 약세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=CAG" target="_blank" class="ticker-link">CAG</a></span><span class="stock-pct dn fw8">-0.15%</span><span class="stock-desc">콘아그라 브랜즈 - 건강식 신제품(Healthy Choice·evol 냉동식품) 출시 뉴스에 보합</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=STKH" target="_blank" class="ticker-link">STKH</a></span><span class="stock-pct dn fw8">-6.71%</span><span class="stock-desc">스테이크홀더 푸즈 ADR - 개별 재료 없이 섹터 약세 반영</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=BYND" target="_blank" class="ticker-link">BYND</a></span><span class="stock-pct dn fw8">-2.45%</span><span class="stock-desc">비욘드 미트 - 개별 재료 없이 섹터 약세 반영</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=INGR" target="_blank" class="ticker-link">INGR</a></span><span class="stock-pct dn fw8">+0.25%</span><span class="stock-desc">인그리디언 - 개별 재료 없이 지수 흐름 연동</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ TSN의 임원 임명과 CAG의 건강식 신제품 출시라는 긍정 뉴스 발표에도 불구하고 섹터 전반이 -1.53% 약세를 기록하며 개별 뉴스의 긍정 신호가 시장에 충분히 반영되지 못한 상황.</p>
+        <p>■ STKH의 급락(-6.71%)과 BYND의 약세(-2.45%)가 하방 압력을 형성하며, 대체육·배양육 테마에 대한 근본적 성장성 의문과 소비 심리 약화 지속으로 판단됨.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S34: 특징섹터 -->
+<div class="slide" data-label="가구·엔터" data-sector-dir="down">
+  <div class="slide-fill">
+    <div class="stag red">특징섹터</div>
+    <div class="stitle">가구 · 엔터테인먼트·음악</div>
+    <div class="g2" style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 가구</div><div class="sector-badge dn-b">-3.77%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=ARHS" target="_blank" class="ticker-link">ARHS</a></span><span class="stock-pct up fw8">+3.31%</span><span class="stock-desc">아르하우스 - 개별 재료 없이 가구 섹터 혼조 속 소폭 상승</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=WSM" target="_blank" class="ticker-link">WSM</a></span><span class="stock-pct dn fw8">-1.10%</span><span class="stock-desc">윌리엄 소노마 - 분기 배당금 선언(0.76달러)에도 주가 약세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MHK" target="_blank" class="ticker-link">MHK</a></span><span class="stock-pct dn fw8">+0.22%</span><span class="stock-desc">모호크 인더스트리스 - 개별 재료 없이 지수 흐름 연동</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=SGI" target="_blank" class="ticker-link">SGI</a></span><span class="stock-pct dn fw8">+0.28%</span><span class="stock-desc">솜니그룹 인터내셔널 - 개별 재료 없이 가구 섹터 보합</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=LOVE" target="_blank" class="ticker-link">LOVE</a></span><span class="stock-pct dn fw8">-3.91%</span><span class="stock-desc">러브색 - 개별 재료 없이 가구 섹터 약세 반영</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MLKN" target="_blank" class="ticker-link">MLKN</a></span><span class="stock-pct dn fw8">-21.45%</span><span class="stock-desc">밀러놀 - 실적 분석 관련 뉴스(실적 의문점 및 차기 촉매 부재) 반영</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ MLKN의 극단적 급락(-21.45%)이 섹터 평균 -1.37% 하락을 주도하는 가운데, 나머지 종목들은 대부분 약한 보합세를 보이며 혼조장세가 심화.</p>
+        <p>■ WSM의 배당금 선언은 긍정 신호였으나 가구 섹터에 대한 근본적 수요 부진 우려가 우위에 있으며, 경기 선행 부문으로서의 가구 산업 약세가 거시 경제 심리 약화를 반영하는 형태로 작용 중.</p>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 엔터테인먼트·음악</div><div class="sector-badge dn-b">-2.04%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=LYV" target="_blank" class="ticker-link">LYV</a></span><span class="stock-pct dn fw8">-2.28%</span><span class="stock-desc">라이브 네이션 엔터테인먼트 - 개별 재료 없이 엔터테인먼트 섹터 약세 반영</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=WMG" target="_blank" class="ticker-link">WMG</a></span><span class="stock-pct dn fw8">-1.80%</span><span class="stock-desc">워너 뮤직 그룹 - 개별 재료 없이 엔터테인먼트 섹터 약세 반영</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ LYV와 WMG 모두 명확한 개별 재료 없이 -2.28%, -1.80%의 순차적 약세를 기록하며 섹터 전반 -1.36% 약세 형성.</p>
+        <p>■ 뉴스로 제시된 데이터센터·칩 밀수·소송 등은 엔터테인먼트 업종과 무관하여 순수 시장 약세와 엔터테인먼트 소비 심리 약화의 조합으로 해석됨.</p>
+        <p>■ 경기 민감도 높은 오락·공연 업종의 수요 감소 우려가 반영된 움직임.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- S35: 특징섹터 -->
+<div class="slide" data-label="장난감완" data-sector-dir="down">
+  <div class="slide-fill">
+    <div class="stag red">특징섹터</div>
+    <div class="stitle">장난감·완구</div>
+    <div style="flex:1;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="sector-header"><div class="sector-name">📊 장난감·완구</div><div class="sector-badge dn-b">-0.75%</div></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=JAKK" target="_blank" class="ticker-link">JAKK</a></span><span class="stock-pct up fw8">+1.95%</span><span class="stock-desc">잭스 퍼시픽 - 개별 재료 없이 장난감·완구 섹터 혼조 속 소폭 상승</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=FNKO" target="_blank" class="ticker-link">FNKO</a></span><span class="stock-pct up fw8">+0.43%</span><span class="stock-desc">펀코 - 개별 재료 없이 장난감·완구 섹터 흐름 반영</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=HAS" target="_blank" class="ticker-link">HAS</a></span><span class="stock-pct dn fw8">-2.33%</span><span class="stock-desc">해즈브로 - 2026년 자선활동 1,800만달러 기부 발표에도 주가 약세</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=MAT" target="_blank" class="ticker-link">MAT</a></span><span class="stock-pct dn fw8">+0.07%</span><span class="stock-desc">마텔 - 개별 재료 없이 지수 흐름 연동</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=BBW" target="_blank" class="ticker-link">BBW</a></span><span class="stock-pct dn fw8">-0.16%</span><span class="stock-desc">빌드어베어 워크숍 - 개별 재료 없이 가구 섹터 보합</span></div>
+        <div class="stock-row"><span class="stock-ticker"><a href="https://www.tradingview.com/chart/?symbol=KMRK" target="_blank" class="ticker-link">KMRK</a></span><span class="stock-pct dn fw8">-4.44%</span><span class="stock-desc">K테크 솔루션스 - 개별 재료 없이 장난감·완구 섹터 약세 반영</span></div>
+      <div class="sector-analysis" style="flex:1;">
+        <p>■ 3개 종목 상승·3개 종목 하락의 완전한 혼조장세 가운데 KMRK의 -4.44% 약세와 HAS의 -2.33% 하락이 하방 압력을 형성.</p>
+        <p>■ HAS의 자선활동 발표는 장기 브랜드 가치 형성에 긍정적이나 단기 주가에는 반영 되지 못하며, 연말 계절성 완구 수요에도 불구하고 소비 심리 약화와 소비자 지출 둔화가 섹터 약세(-0.75%)로 귀결.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- Commodities -->
+<div class="slide" data-label="원자재">
+  <div class="slide-fill">
+    <div class="stag gold">COMMODITIES</div>
+    <div class="stitle">원자재 시장</div>
+    <div class="g3" style="margin-bottom:12px;">
+      <a href="https://www.tradingview.com/chart/?symbol=COMEX:GC1!" target="_blank" class="card comm-card"><div class="comm-icon">🥇</div><div class="comm-name">금 (Gold)</div><div class="comm-price">$3,720.80</div><div class="comm-chg up">▲ +2.25%</div></a>
+      <a href="https://www.tradingview.com/chart/?symbol=COMEX:SI1!" target="_blank" class="card comm-card"><div class="comm-icon">🥈</div><div class="comm-name">은 (Silver)</div><div class="comm-price">$43.72</div><div class="comm-chg up">▲ +4.67%</div></a>
+      <a href="https://www.tradingview.com/chart/?symbol=TVC:USOIL" target="_blank" class="card comm-card"><div class="comm-icon">🛢️</div><div class="comm-name">WTI 원유</div><div class="comm-price">$80.62</div><div class="comm-chg up">▲ +3.44%</div></a>
+    </div>
+    <div class="g3" style="margin-bottom:12px;">
+      <a href="https://www.tradingview.com/chart/?symbol=TVC:UKOIL" target="_blank" class="card comm-card"><div class="comm-icon">🔥</div><div class="comm-name">브렌트유</div><div class="comm-price">$87.52</div><div class="comm-chg dn">▲ +3.45%</div></a>
+      <a href="https://www.tradingview.com/chart/?symbol=COMEX:HG1!" target="_blank" class="card comm-card"><div class="comm-icon">🟠</div><div class="comm-name">구리</div><div class="comm-price">$5.49/lb</div><div class="comm-chg up">▲ +3.72%</div></a>
+      <a href="https://www.tradingview.com/chart/?symbol=NYMEX:NG1!" target="_blank" class="card comm-card"><div class="comm-icon">💧</div><div class="comm-name">천연가스</div><div class="comm-price">$3.64</div><div class="comm-chg dn">▼ -6.65%</div></a>
+    </div>
+    <div class="summary-box" style="border-left-color:var(--gold);flex:1;">
+        <p>■ 에너지 시장은 강한 상승률을 기록했음.</p>
+        <p>■ WTI유는 $80.62까지 올라 전일 대비 3.44% 상승했으며, 브렌트유도 $87.52에서 3.45% 올랐음.</p>
+        <p>■ 이는 중동 지정학적 불안정성과 미국의 기존 공급 차질 우려가 작용했으며, 글로벌 경기 개선 기대감도 수요 전망을 견인했음.</p>
+        <p>■ 귀금속은 인플레이션 헤지 수요와 약세 달러 환경에서 상승세를 보였음.</p>
+        <p>■ 금은 $3,720.80까지 오르며 2.25% 상승했고, 은은 더욱 강한 모습으로 43.72달러에 4.67% 올랐음.</p>
+        <p>■ 구리는 $5.49에서 3.72% 상승하며 경기 선행 지표로서의 강세를 나타냈음.</p>
+        <p>■ 반면 천연가스는 $3.64로 하락하며 6.65% 내렸음.</p>
+        <p>■ 북반구 겨울 난방 수요가 완화되었고, 미국 국내 공급이 충분한 상황에서 약세를 보인 것으로 판단됨.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Crypto -->
+<div class="slide" data-label="크립토">
+  <div class="slide-fill">
+    <div class="stag cyan">CRYPTO MARKET</div>
+    <div class="stitle">크립토 마켓</div>
+    <div class="g2" style="flex:1;">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <a href="https://www.tradingview.com/chart/?symbol=COINBASE:BTCUSD" target="_blank" class="crypto-row flex1" style="text-decoration:none;color:inherit;"><span class="cr-sym">BTC</span><span class="cr-name">비트코인</span><span class="cr-val">$45,944.66</span><span class="cr-pct up">▲ +4.45%</span></a>
+        <a href="https://www.tradingview.com/chart/?symbol=COINBASE:ETHUSD" target="_blank" class="crypto-row flex1" style="text-decoration:none;color:inherit;"><span class="cr-sym">ETH</span><span class="cr-name">이더리움</span><span class="cr-val">$1,489.26</span><span class="cr-pct up">▲ +9.60%</span></a>
+        <a href="https://www.tradingview.com/chart/?symbol=COINBASE:SOLUSD" target="_blank" class="crypto-row flex1" style="text-decoration:none;color:inherit;"><span class="cr-sym">SOL</span><span class="cr-name">솔라나</span><span class="cr-val">$57.89</span><span class="cr-pct up">▲ +6.90%</span></a>
+      </div>
+      <div class="summary-box flex1" style="border-left-color:var(--cyan);">
+        <p>■ 암호화폐 시장은 광범위한 상승세를 기록했음.</p>
+        <p>■ 비트코인은 $45,944.66까지 올라 4.45% 상승했으며, 연말 자산 배분 수정과 기관 투자자 수요 증가가 지지요인으로 작용했음.</p>
+        <p>■ 이더리움은 더욱 강한 모습을 보여 $1,489.26에서 9.60% 올랐으며, 이는 이더리움 현물 ETF 순유입 지속과 블록체인 기술에 대한 긍정적 전망이 반영된 것으로 보임.</p>
+        <p>■ 솔라나는 $57.89까지 상승하며 6.90% 올랐음.</p>
+        <p>■ 알트코인 전반이 비트코인보다 높은 상승률을 기록한 것은 고위험 자산에 대한 투자 심리 개선과 기술 주도 랠리의 영향을 나타냈음.</p>
+        <p>■ 암호화폐 시장의 연말 모멘텀과 금리 인하 기대감이 시장 전체를 견인했음.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ETF -->
+<div class="slide" data-label="ETF">
+  <div class="slide-fill">
+    <div class="stag blue">ETF TRENDS</div>
+    <div class="stitle">ETF 동향</div>
+    <div class="g2" style="flex:1;">
+      <div style="display:flex;flex-direction:column;">
+        <div style="font-size:22px;font-weight:800;color:var(--up);margin-bottom:12px;">▲ 상승 ETF</div>
+        <div class="etf-row"><span class="etf-name">반도체</span><span class="etf-tick"><a href="https://www.tradingview.com/chart/?symbol=SOXX" target="_blank" class="ticker-link">SOXX</a></span><span class="etf-desc">생성형 AI 투자 확대와 기술주 강세에 따른 반도체 수요 회복 기대감</span><span class="etf-pct up">+8.73%</span></div>
+        <div class="etf-row"><span class="etf-name">Nasdaq 100</span><span class="etf-tick"><a href="https://www.tradingview.com/chart/?symbol=QQQ" target="_blank" class="ticker-link">QQQ</a></span><span class="etf-desc">대형 테크 기업들의 긍정적 실적 전망과 기술 혁신 모멘텀</span><span class="etf-pct up">+4.45%</span></div>
+        <div class="etf-row"><span class="etf-name">성장주</span><span class="etf-tick"><a href="https://www.tradingview.com/chart/?symbol=IWF" target="_blank" class="ticker-link">IWF</a></span><span class="etf-desc">고금리 우려 완화와 경기 회복 기대감에 따른 성장주 선호</span><span class="etf-pct up">+4.62%</span></div>
+        <div class="etf-row"><span class="etf-name">글로벌 가상화폐</span><span class="etf-tick"><a href="https://www.tradingview.com/chart/?symbol=BITQ" target="_blank" class="ticker-link">BITQ</a></span><span class="etf-desc">비트코인 현물 ETF 순유입 지속과 암호화폐 시장 강세</span><span class="etf-pct up">+7.43%</span></div>
+        <div class="etf-row"><span class="etf-name">글로벌 블록체인</span><span class="etf-tick"><a href="https://www.tradingview.com/chart/?symbol=BLOK" target="_blank" class="ticker-link">BLOK</a></span><span class="etf-desc">블록체인 기술 활용도 확대와 암호화폐 시장의 긍정적 심리</span><span class="etf-pct up">+5.76%</span></div>
+        <div class="etf-row"><span class="etf-name">글로벌 혁신 기술</span><span class="etf-tick"><a href="https://www.tradingview.com/chart/?symbol=ARKK" target="_blank" class="ticker-link">ARKK</a></span><span class="etf-desc">생성형 AI, 클라우드 등 미래 기술에 대한 투자 심리 개선</span><span class="etf-pct up">+5.53%</span></div>
+        <div class="etf-row"><span class="etf-name">글로벌 헬스케어</span><span class="etf-tick"><a href="https://www.tradingview.com/chart/?symbol=ARKG" target="_blank" class="ticker-link">ARKG</a></span><span class="etf-desc">바이오 기술과 의료 혁신 기업들의 실적 개선 기대</span><span class="etf-pct up">+6.29%</span></div>
+        <div class="etf-row"><span class="etf-name">미국 재생 에너지</span><span class="etf-tick"><a href="https://www.tradingview.com/chart/?symbol=QCLN" target="_blank" class="ticker-link">QCLN</a></span><span class="etf-desc">에너지 가격 상승과 탄소중립 정책 추진에 따른 투자 증가</span><span class="etf-pct up">+6.01%</span></div>
+        <div class="etf-row"><span class="etf-name">글로벌 차세대 인터넷</span><span class="etf-tick"><a href="https://www.tradingview.com/chart/?symbol=ARKW" target="_blank" class="ticker-link">ARKW</a></span><span class="etf-desc">웹3, 메타버스 등 차세대 기술 주도주들의 강세</span><span class="etf-pct up">+4.82%</span></div>
+        <div class="etf-row"><span class="etf-name">글로벌 자율주행·로봇</span><span class="etf-tick"><a href="https://www.tradingview.com/chart/?symbol=ARKQ" target="_blank" class="ticker-link">ARKQ</a></span><span class="etf-desc">로봇 공학과 자동화 기술 발전에 따른 투자 관심 증대</span><span class="etf-pct up">+4.68%</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;">
+        <div style="font-size:22px;font-weight:800;color:var(--down);margin-bottom:12px;">▼ 하락 ETF</div>
+        <div class="etf-row"><span class="etf-name">의료기기</span><span class="etf-tick"><a href="https://www.tradingview.com/chart/?symbol=IHI" target="_blank" class="ticker-link">IHI</a></span><span class="etf-desc">의료기기 업종의 보합세 및 선별적 약세</span><span class="etf-pct dn">-0.13%</span></div>
+        <div class="etf-row"><span class="etf-name">천연가스</span><span class="etf-tick"><a href="https://www.tradingview.com/chart/?symbol=UNG" target="_blank" class="ticker-link">UNG</a></span><span class="etf-desc">천연가스 가격 하락과 계절적 수요 약화</span><span class="etf-pct dn">-6.03%</span></div>
+        <div class="etf-row"><span class="etf-name">미국 종합</span><span class="etf-tick"><a href="https://www.tradingview.com/chart/?symbol=BND" target="_blank" class="ticker-link">BND</a></span><span class="etf-desc">금리 인상 가능성 재부상에 따른 채권 가격 조정</span><span class="etf-pct dn">-0.83%</span></div>
+        <div class="etf-row"><span class="etf-name">미국 국채(7-10년)</span><span class="etf-tick"><a href="https://www.tradingview.com/chart/?symbol=IEF" target="_blank" class="ticker-link">IEF</a></span><span class="etf-desc">중기물 국채 수익률 상승으로 인한 가격 하락</span><span class="etf-pct dn">-0.68%</span></div>
+        <div class="etf-row"><span class="etf-name">미국 물가연동국채</span><span class="etf-tick"><a href="https://www.tradingview.com/chart/?symbol=TIP" target="_blank" class="ticker-link">TIP</a></span><span class="etf-desc">인플레이션 기대 약화에 따른 물가연동 채권 약세</span><span class="etf-pct dn">-0.35%</span></div>
+        <div class="etf-row"><span class="etf-name">미국 회사채(투자등급)</span><span class="etf-tick"><a href="https://www.tradingview.com/chart/?symbol=LQD" target="_blank" class="ticker-link">LQD</a></span><span class="etf-desc">고금리 환경 지속에 따른 회사채 약세</span><span class="etf-pct dn">-0.19%</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div>
+
+  <div class="bottom-bar">
+    <div class="slide-counter"><span id="cur">1</span> / <span id="tot">0</span></div>
+    <div class="slide-dots" id="dots"></div>
+    <div class="nav-buttons">
+      <button class="auto-btn" id="autoBtn" onclick="toggleAuto()">▶ Auto 10s</button>
+      <button class="nav-btn" onclick="go(current-1)">◀</button>
+      <button class="nav-btn" onclick="go(current+1)">▶</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let current=0,autoId=null;
+const w=document.getElementById('slidesWrapper'),slides=w.children,total=slides.length,pb=document.getElementById('progressBar'),dc=document.getElementById('dots');
+document.getElementById('tot').textContent=total;
+for(let i=0;i<total;i++){
+  const label=slides[i].getAttribute('data-label')||('S'+(i+1));
+  const dir=slides[i].getAttribute('data-sector-dir')||'';
+  const d=document.createElement('div');
+  d.className='dot-item'+(i===0?' active':'')+(dir?' sector-'+dir:'');
+  d.title=label;
+  d.innerHTML='<div class="dot-bar"></div><div class="dot-label">'+label+'</div>';
+  d.onclick=()=>go(i);
+  dc.appendChild(d);
+}
+function go(i){if(i<0)i=total-1;if(i>=total)i=0;current=i;w.style.transform='translateX(-'+(current*100)+'vw)';document.getElementById('cur').textContent=current+1;pb.style.width=(((current+1)/total)*100)+'%';document.querySelectorAll('.dot-item').forEach((d,j)=>d.classList.toggle('active',j===current));}
+function toggleAuto(){const b=document.getElementById('autoBtn');if(autoId){clearInterval(autoId);autoId=null;b.classList.remove('on');b.innerHTML='▶ Auto 10s';}else{autoId=setInterval(()=>go(current+1),10000);b.classList.add('on');b.innerHTML='■ Stop';}}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(current+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(current-1);}});
+go(0);
+</script>
+</body>
+</html>
